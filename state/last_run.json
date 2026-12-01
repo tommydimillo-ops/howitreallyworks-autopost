@@ -1,9 +1,12 @@
 {
- "at": "2026-12-01T01:16:22.025046+00:00",
- "posted": 0,
+ "at": "2026-12-01T01:32:24.124370+00:00",
+ "posted": 1,
  "failed": 0,
  "log": [
-  "[01:16:20] Logged in as @howitreallyworks.daily (17841456348257356), token from secret",
-  "[01:16:20] META_APP_ID / META_APP_SECRET secrets not set: token can't renew itself"
+  "[01:31:04] Logged in as @howitreallyworks.daily (17841456348257356), token from stored",
+  "[01:31:06] Posting hrw-001-microwave (reel)",
+  "[01:31:06]   installing ffmpeg",
+  "[01:31:48]   built 1.mp4: 33.4s voiceover, 9 frames",
+  "[01:32:21]   posted https://www.instagram.com/reel/DgYzlhVBNmg/"
  ]
 }
