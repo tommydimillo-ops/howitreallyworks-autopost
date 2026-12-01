@@ -28,6 +28,7 @@ import base64
 import datetime as dt
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -56,7 +57,7 @@ LOG = []
 
 
 def log(msg):
-    line = f"[{dt.datetime.utcnow():%H:%M:%S}] {msg}"
+    line = f"[{dt.datetime.now(dt.timezone.utc):%H:%M:%S}] {msg}"
     print(line, flush=True)
     LOG.append(line)
 
@@ -248,6 +249,10 @@ def build_video(item):
     weight (spoken characters), with a slow vertical drift. Writes media/<id>/1.mp4.
     """
     b = item["build"]
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        log("  installing ffmpeg")
+        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg",
+                       shell=True, check=True, capture_output=True)
     work = QUEUE_DIR / "media" / item["id"]
     audio = work / "vo.mp3"
     r = requests.get(b["audio_url"], timeout=120)
@@ -415,8 +420,8 @@ def run(check_only=False):
                         posted_at=now().isoformat(), error="")
             posted += 1
             log(f"  posted {link or mid}")
-        except IGError as e:
-            item["error"] = str(e)[:500]
+        except Exception as e:  # any failure (API, download, ffmpeg) counts as an attempt
+            item["error"] = f"{type(e).__name__}: {e}"[:500]
             item["status"] = "queued" if item["attempts"] < MAX_ATTEMPTS else "failed"
             failed += item["status"] == "failed"
             log(f"  error: {e}")
