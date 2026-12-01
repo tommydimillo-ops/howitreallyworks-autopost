@@ -366,43 +366,28 @@ def run(check_only=False):
     commit_push("autopost: token state")
 
     qdir = QUEUE_DIR / "queue"
-    items = sorted(qdir.glob("*.json")) if qdir.exists() else []
-
-    # Build videos as soon as they are queued: voiceover links expire within hours.
-    for path in items:
-        it = json.loads(path.read_text())
-        if it.get("status", "queued") == "queued" and it.get("build") and not it.get("media"):
-            log(f"Pre-building {it['id']}")
-            try:
-                build_video(it)
-            except Exception as e:
-                it.update(status="failed", error=f"build: {type(e).__name__}: {e}"[:500])
-                log(f"  build failed: {e}")
-            save(it, path)
-            commit_push(f"autopost: built {it['id']}")
-
-    # GitHub's cron is unreliable, so a run also waits for items due in the
-    # next WAIT_MIN minutes (runs are started hourly by the sync task's tick).
-    wait_min = int(os.environ.get("WAIT_MIN", "75"))
+    wait_min = int(os.environ.get("WAIT_MIN", "75"))        # how far ahead a run will wait for a post
+    run_min = int(os.environ.get("RUN_MINUTES", "100"))      # how long one run may stay alive
+    keepalive = os.environ.get("KEEPALIVE", "") == "1"       # idle until the deadline, then the workflow restarts itself
+    deadline = now() + dt.timedelta(minutes=run_min)
     posted = failed = 0
-    deadline = now() + dt.timedelta(minutes=100)  # stay inside the 120 min job limit
-    while True:  # keep posting everything due within the window, one after another
-        soon = []
+    while True:
+        git("pull", "-q", "--rebase", "origin", BRANCH, check=False)  # new Reels, skips
+        items = sorted(qdir.glob("*.json")) if qdir.exists() else []
+
+        # Build videos as soon as they are queued: voiceover links expire within hours.
         for path in items:
             it = json.loads(path.read_text())
-            if it.get("status", "queued") == "queued":
-                w = parse_time(it["post_at"])
-                if now() < w <= now() + dt.timedelta(minutes=wait_min):
-                    soon.append(w)
-        if soon and not DRY_RUN:
-            last = max(soon)
-            log(f"Waiting until {last.isoformat()} for {len(soon)} upcoming item(s)")
-            while now() < last:
-                nxt = min([w for w in soon if w > now()] or [last])
-                time.sleep(max(1, min(60, (nxt - now()).total_seconds())))
-                if any(w <= now() for w in soon):
-                    break
-            git("pull", "-q", "--rebase", "origin", BRANCH, check=False)  # pick up skips
+            if it.get("status", "queued") == "queued" and it.get("build") and not it.get("media"):
+                log(f"Pre-building {it['id']}")
+                try:
+                    build_video(it)
+                except Exception as e:
+                    it.update(status="failed", error=f"build: {type(e).__name__}: {e}"[:500])
+                    log(f"  build failed: {e}")
+                save(it, path)
+                commit_push(f"autopost: built {it['id']}")
+
         for path in items:
             item = json.loads(path.read_text())
             st = item.get("status", "queued")
@@ -411,6 +396,7 @@ def run(check_only=False):
                     item.update(status="failed",
                                 error="Run stopped mid-post. Check Instagram before re-posting.")
                     save(item, path)
+                    commit_push(f"autopost: failed {item['id']}")
                 continue
             if st != "queued":
                 continue
@@ -420,6 +406,7 @@ def run(check_only=False):
             if now() - when > dt.timedelta(hours=LATE_LIMIT_H):
                 item.update(status="failed", error=f"More than {LATE_LIMIT_H} h late, not posted")
                 save(item, path)
+                commit_push(f"autopost: failed {item['id']}")
                 continue
             if DRY_RUN:
                 log(f"DRY RUN would post {item['id']}")
@@ -444,12 +431,19 @@ def run(check_only=False):
             save(item, path)
             commit_push(f"autopost: {item['status']} {item['id']}")
 
-        if DRY_RUN or now() > deadline:
+        if DRY_RUN or now() >= deadline - dt.timedelta(minutes=2):
             break
-        if not any(json.loads(p.read_text()).get("status", "queued") == "queued"
-                   and now() < parse_time(json.loads(p.read_text())["post_at"]) <= now() + dt.timedelta(minutes=wait_min)
-                   for p in items):
+        upcoming = [parse_time(json.loads(p.read_text())["post_at"]) for p in items
+                    if json.loads(p.read_text()).get("status", "queued") == "queued"
+                    and parse_time(json.loads(p.read_text())["post_at"]) > now()]
+        nxt = min(upcoming) if upcoming else None
+        if not keepalive and (nxt is None or nxt > now() + dt.timedelta(minutes=wait_min)):
             break
+        target = min([x for x in (nxt, deadline) if x])
+        if nxt and nxt <= deadline:
+            log(f"Next post {nxt.isoformat()}")
+        # re-check every 5 minutes so new Reels and skips are picked up
+        time.sleep(max(5, min(300, (target - now()).total_seconds())))
 
     # clean up media of finished items
     for path in items:

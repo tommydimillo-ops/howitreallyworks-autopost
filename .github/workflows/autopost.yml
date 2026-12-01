@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # lets a run start the next run (keep-alive chain)
 
 concurrency:
   group: autopost
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -50,6 +51,9 @@ jobs:
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           QUEUE_DIR: q
+          KEEPALIVE: "1"
+          WAIT_MIN: "330"
+          RUN_MINUTES: "330"
         run: |
           pip install -q requests
           python3 autopost/publish.py "${{ github.event.inputs.mode || 'run' }}"
@@ -61,3 +65,9 @@ jobs:
           git checkout -q --orphan fresh
           git add -A && git commit -q -m "autopost: squashed $(date -u +%F)"
           git push -q -f origin fresh:autopost
+
+      - name: Start the next run (keep-alive chain)
+        if: always() && github.event.inputs.mode != 'check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run autopost.yml --repo "${{ github.repository }}" --ref main -f mode=run
