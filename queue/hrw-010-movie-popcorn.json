@@ -3,7 +3,12 @@
  "type": "reel",
  "post_at": "2026-12-01T20:00:00-05:00",
  "caption": "The real business of movie theaters isn't movies. 🍿\n\nDo you still buy the popcorn?\n\n#movies #business #hiddenreasons #didyouknow #moneyfacts",
- "media": [],
+ "media": [
+  {
+   "file": "media/hrw-010-movie-popcorn/1.mp4",
+   "kind": "video"
+  }
+ ],
  "status": "queued",
  "voice": "Hartley (ElevenLabs)",
  "build": {
