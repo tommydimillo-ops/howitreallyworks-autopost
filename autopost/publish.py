@@ -384,63 +384,72 @@ def run(check_only=False):
     # GitHub's cron is unreliable, so a run also waits for items due in the
     # next WAIT_MIN minutes (runs are started hourly by the sync task's tick).
     wait_min = int(os.environ.get("WAIT_MIN", "75"))
-    soon = []
-    for path in items:
-        it = json.loads(path.read_text())
-        if it.get("status", "queued") == "queued":
-            w = parse_time(it["post_at"])
-            if now() < w <= now() + dt.timedelta(minutes=wait_min):
-                soon.append(w)
-    if soon and not DRY_RUN:
-        last = max(soon)
-        log(f"Waiting until {last.isoformat()} for {len(soon)} upcoming item(s)")
-        while now() < last:
-            nxt = min([w for w in soon if w > now()] or [last])
-            time.sleep(max(1, min(60, (nxt - now()).total_seconds())))
-            if any(w <= now() for w in soon):
-                break
-        git("pull", "-q", "--rebase", "origin", BRANCH, check=False)  # pick up skips
     posted = failed = 0
-    for path in items:
-        item = json.loads(path.read_text())
-        st = item.get("status", "queued")
-        if st == "posting" and item.get("posting_since"):
-            if now() - parse_time(item["posting_since"]) > dt.timedelta(minutes=45):
-                item.update(status="failed",
-                            error="Run stopped mid-post. Check Instagram before re-posting.")
+    deadline = now() + dt.timedelta(minutes=100)  # stay inside the 120 min job limit
+    while True:  # keep posting everything due within the window, one after another
+        soon = []
+        for path in items:
+            it = json.loads(path.read_text())
+            if it.get("status", "queued") == "queued":
+                w = parse_time(it["post_at"])
+                if now() < w <= now() + dt.timedelta(minutes=wait_min):
+                    soon.append(w)
+        if soon and not DRY_RUN:
+            last = max(soon)
+            log(f"Waiting until {last.isoformat()} for {len(soon)} upcoming item(s)")
+            while now() < last:
+                nxt = min([w for w in soon if w > now()] or [last])
+                time.sleep(max(1, min(60, (nxt - now()).total_seconds())))
+                if any(w <= now() for w in soon):
+                    break
+            git("pull", "-q", "--rebase", "origin", BRANCH, check=False)  # pick up skips
+        for path in items:
+            item = json.loads(path.read_text())
+            st = item.get("status", "queued")
+            if st == "posting" and item.get("posting_since"):
+                if now() - parse_time(item["posting_since"]) > dt.timedelta(minutes=45):
+                    item.update(status="failed",
+                                error="Run stopped mid-post. Check Instagram before re-posting.")
+                    save(item, path)
+                continue
+            if st != "queued":
+                continue
+            when = parse_time(item["post_at"])
+            if when > now():
+                continue
+            if now() - when > dt.timedelta(hours=LATE_LIMIT_H):
+                item.update(status="failed", error=f"More than {LATE_LIMIT_H} h late, not posted")
                 save(item, path)
-            continue
-        if st != "queued":
-            continue
-        when = parse_time(item["post_at"])
-        if when > now():
-            continue
-        if now() - when > dt.timedelta(hours=LATE_LIMIT_H):
-            item.update(status="failed", error=f"More than {LATE_LIMIT_H} h late, not posted")
+                continue
+            if DRY_RUN:
+                log(f"DRY RUN would post {item['id']}")
+                continue
+            item["attempts"] = item.get("attempts", 0) + 1
+            item.update(status="posting", posting_since=now().isoformat())
             save(item, path)
-            continue
-        if DRY_RUN:
-            log(f"DRY RUN would post {item['id']}")
-            continue
-        item["attempts"] = item.get("attempts", 0) + 1
-        item.update(status="posting", posting_since=now().isoformat())
-        save(item, path)
-        commit_push(f"autopost: posting {item['id']}")  # lock before publishing
-        log(f"Posting {item['id']} ({item['type']})")
-        try:
-            mid, link = publish_item(item, uid, tok)
-            item.update(status="posted", ig_media_id=mid, permalink=link,
-                        posted_at=now().isoformat(), error="")
-            posted += 1
-            log(f"  posted {link or mid}")
-        except Exception as e:  # any failure (API, download, ffmpeg) counts as an attempt
-            item["error"] = f"{type(e).__name__}: {e}"[:500]
-            item["status"] = "queued" if item["attempts"] < MAX_ATTEMPTS else "failed"
-            failed += item["status"] == "failed"
-            log(f"  error: {e}")
-        item.pop("posting_since", None)
-        save(item, path)
-        commit_push(f"autopost: {item['status']} {item['id']}")
+            commit_push(f"autopost: posting {item['id']}")  # lock before publishing
+            log(f"Posting {item['id']} ({item['type']})")
+            try:
+                mid, link = publish_item(item, uid, tok)
+                item.update(status="posted", ig_media_id=mid, permalink=link,
+                            posted_at=now().isoformat(), error="")
+                posted += 1
+                log(f"  posted {link or mid}")
+            except Exception as e:  # any failure (API, download, ffmpeg) counts as an attempt
+                item["error"] = f"{type(e).__name__}: {e}"[:500]
+                item["status"] = "queued" if item["attempts"] < MAX_ATTEMPTS else "failed"
+                failed += item["status"] == "failed"
+                log(f"  error: {e}")
+            item.pop("posting_since", None)
+            save(item, path)
+            commit_push(f"autopost: {item['status']} {item['id']}")
+
+        if DRY_RUN or now() > deadline:
+            break
+        if not any(json.loads(p.read_text()).get("status", "queued") == "queued"
+                   and now() < parse_time(json.loads(p.read_text())["post_at"]) <= now() + dt.timedelta(minutes=wait_min)
+                   for p in items):
+            break
 
     # clean up media of finished items
     for path in items:
