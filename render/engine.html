@@ -1,0 +1,125 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0E1A2B}
+#stage{position:relative;width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%,#1d3a63 0%,#0E1A2B 62%,#081221 100%)}
+#stage.hs{background:radial-gradient(circle at 50% 38%,#3a3115 0%,#16150f 60%,#0b0a07 100%)}
+svg.sc{position:absolute;left:0;top:180px;width:1080px;height:1080px}
+.cap{position:absolute;left:70px;right:70px;top:1330px;text-align:center;font:900 92px/1.04 Archivo,Arial Black,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 6px 0 #00000055}
+.cap b{color:#FFD23F;font-weight:900}
+.tag{position:absolute;left:70px;top:110px;font:600 34px Inter,Arial,sans-serif;color:#FFD23F;background:#FFD23F1f;border:2px solid #FFD23F66;border-radius:40px;padding:10px 26px}
+.hd{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 36px Inter,Arial,sans-serif;color:#c7d2e0}
+</style></head><body><div id="stage"></div>
+<script>
+const Y='#FFD23F',N='#0E1A2B',W='#ffffff',HOT='#ff7a1a',COLD='#4fa3ff',RED='#e9415a',G='#2fbf71',P='#1b2f4d',P2='#2c4a75',L='#e8eef7';
+const F='font-family="Archivo, Arial Black, Arial, sans-serif" font-weight="900"';
+const T=(x,y,s,txt,c=W,a='middle')=>`<text x="${x}" y="${y}" ${F} font-size="${s}" fill="${c}" text-anchor="${a}">${txt}</text>`;
+const arrowDef=c=>`<defs><marker id="ar${c.slice(1)}" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="${c}"/></marker></defs>`;
+const arrow=(x1,y1,x2,y2,c=Y,w=10)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#ar${c.slice(1)})"/>`;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const logo=()=>{let s='<g transform="translate(540 520)">';for(let a=0;a<360;a+=45)s+=`<rect x="-40" y="-330" width="80" height="96" rx="16" fill="${Y}" transform="rotate(${a})"/>`;return s+`<circle r="250" fill="${Y}"/><circle r="190" fill="${N}"/>${T(0,100,300,'?')}</g>`};
+
+/* ---------- drawing library ---------- */
+const D={
+tag(price,hl,x=540,y=540,sc=1){const [d,c]=price.split('.');return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M-260 -150 h380 l140 150 l-140 150 h-380z" fill="${L}"/><circle cx="150" cy="0" r="22" fill="${N}"/>
+ ${T(-210,40,hl==='left'?170:150,d,hl==='left'?'#c58b00':N,'start')}${T(hl==='left'?-30:-50,-20,70,'.'+c,hl==='left'?'#8a96a8':N,'start')}</g>`},
+tags(hl){return D.tag('$3.99',hl,330,520,.8)+D.tag('$4.00',null,760,520,.8)},
+eye(){return D.tag('$3.99',null,540,560,1.1)+`<path d="M160 330 Q540 230 920 330" fill="none" stroke="${Y}" stroke-width="10" stroke-dasharray="20 16"/>`+arrow(220,330,330,430)},
+cart(n){let s=`<g transform="translate(540 600)"><path d="M-300 -200 h80 l60 280 h360 l60 -220 h-420" fill="none" stroke="${L}" stroke-width="22" stroke-linejoin="round"/><circle cx="-120" cy="140" r="34" fill="${L}"/><circle cx="160" cy="140" r="34" fill="${L}"/>`;
+ seed=3;for(let i=0;i<n;i++){const x=-160+(i%5)*70,y=40-Math.floor(i/5)*80;s+=`<rect x="${x}" y="${y-60}" width="60" height="70" rx="10" fill="${[Y,RED,COLD,G][i%4]}"/>`;}return s+'</g>'},
+house(stage){let s=`<path d="M220 380 L540 160 L860 380 v260 H220z" fill="${P}" stroke="${P2}" stroke-width="10"/><rect x="460" y="500" width="160" height="140" fill="#0a1626"/>
+ <rect x="150" y="640" width="780" height="300" fill="#3a2a1c" opacity=".7"/><path d="M540 600 V760 H900" fill="none" stroke="#7d8da3" stroke-width="40" stroke-linejoin="round"/>`;
+ if(stage>=1)s+=`<path d="M540 600 V760 H900" fill="none" stroke="${COLD}" stroke-width="18" stroke-dasharray="40 30"/>`;return s},
+pipes(){let s='';[[200,300,26],[200,520,26],[200,740,26]].forEach(([x,y,w])=>{s+=`<path d="M${x} ${y} C 420 ${y} 520 ${y+60} 620 560" fill="none" stroke="#7d8da3" stroke-width="${w}"/>`});
+ return s+`<path d="M620 560 H940" fill="none" stroke="#7d8da3" stroke-width="70"/><path d="M640 560 H920" stroke="${COLD}" stroke-width="30" stroke-dasharray="50 30"/>`},
+plant(step){const lab=['SCREENS','SETTLING','BACTERIA','CLEAN'];let s='';
+ for(let i=0;i<4;i++){const x=150+i*215,on=i===step;s+=`<rect x="${x}" y="420" width="175" height="260" rx="24" fill="${on?Y:P}" stroke="${on?Y:P2}" stroke-width="8" opacity="${on?1:.75}"/>`;
+  if(i===0)for(let k=0;k<6;k++)s+=`<line x1="${x+25+k*25}" y1="450" x2="${x+25+k*25}" y2="650" stroke="${on?N:'#7d8da3'}" stroke-width="8"/>`;
+  if(i===1)s+=`<rect x="${x+20}" y="600" width="135" height="60" rx="10" fill="${on?N:'#5b4a33'}"/>`;
+  if(i===2){seed=9;for(let k=0;k<9;k++)s+=`<circle cx="${x+30+rnd()*115}" cy="${460+rnd()*190}" r="${8+rnd()*10}" fill="${on?N:G}"/>`}
+  if(i===3)s+=`<path d="M${x+40} 620 q47 -60 95 0" fill="none" stroke="${on?N:COLD}" stroke-width="14"/>`;
+  s+=T(x+87,740,34,lab[i],on?Y:'#8ea2bd')}return s},
+river(){return `<path d="M0 640 C 300 560 600 760 1080 620 V1080 H0z" fill="${COLD}" opacity=".85"/><path d="M0 700 C 300 620 600 820 1080 680" fill="none" stroke="${W}" stroke-width="8" opacity=".5"/>
+ <path d="M300 560 L540 300 L780 560" fill="${G}"/>${D.glass(780,380)}`},
+glass(x,y){return `<g transform="translate(${x} ${y})"><path d="M-70 -110 h140 l-20 220 h-100z" fill="${L}" opacity=".9"/><path d="M-62 -30 h124 l-12 132 h-100z" fill="${COLD}"/></g>`},
+store(path){let s=`<rect x="140" y="200" width="800" height="760" rx="20" fill="${P}" stroke="${P2}" stroke-width="10"/><rect x="200" y="240" width="680" height="70" rx="10" fill="${COLD}" opacity=".9"/>${T(540,290,44,'MILK',N)}`;
+ for(let i=0;i<4;i++)s+=`<rect x="${230+i*165}" y="380" width="80" height="420" rx="10" fill="${['#e9415a','#f4a24a','#2fbf71','#9b7bff'][i]}" opacity=".85"/>`;
+ s+=`<rect x="460" y="900" width="160" height="60" fill="${N}"/>${T(540,945,30,'DOOR','#8ea2bd')}`;
+ if(path)s+=`<path d="M540 900 V840 H190 V340 H350 V840 H515 V340 H680 V840 H850 V330" fill="none" stroke="${Y}" stroke-width="12" stroke-dasharray="26 18" stroke-linecap="round"/>`;return s},
+dock(){return `<rect x="120" y="420" width="520" height="380" rx="20" fill="${P}" stroke="${P2}" stroke-width="10"/><rect x="170" y="470" width="420" height="140" rx="12" fill="${COLD}" opacity=".9"/>${T(380,560,52,'COOLERS',N)}
+ <rect x="620" y="520" width="340" height="230" rx="16" fill="${L}"/><rect x="900" y="560" width="120" height="190" rx="14" fill="#cfd9e6"/><circle cx="700" cy="770" r="40" fill="#333"/><circle cx="930" cy="770" r="40" fill="#333"/>${T(790,650,40,'COLD TRUCK',N)}`},
+zip(state,hl){let s='';const rows=9;for(let i=0;i<rows;i++){const y=230+i*70;const off=state==='open'?Math.max(0,(i-4))*30:0;
+  s+=`<rect x="${380-off}" y="${y}" width="150" height="46" rx="14" fill="${hl&&i===4?Y:'#c9d3e0'}"/><rect x="${550+off}" y="${y+35}" width="150" height="46" rx="14" fill="${hl&&i===4?Y:'#9fb0c6'}"/>`}
+ s=`<rect x="250" y="200" width="130" height="700" fill="${P}"/><rect x="700" y="200" width="130" height="700" fill="${P}"/>`+s;
+ if(state!=='teeth')s+=`<g transform="translate(540 ${state==='open'?560:820})"><path d="M-130 -60 h260 l-60 160 h-140z" fill="${Y}"/><path d="M-90 -40 L0 70 L90 -40" fill="none" stroke="${N}" stroke-width="14"/>${state==='open'?`<path d="M-20 70 L0 -10 L20 70z" fill="${N}"/>`:''}<rect x="-24" y="100" width="48" height="110" rx="20" fill="${Y}"/></g>`;
+ return s},
+tooth(){return `<g transform="translate(540 540)"><rect x="-260" y="-150" width="520" height="300" rx="80" fill="#c9d3e0"/><circle cx="0" cy="-150" r="70" fill="${Y}"/><path d="M-80 150 a80 80 0 0 0 160 0z" fill="${N}"/>${T(0,-260,52,'BUMP',Y)}${T(0,300,52,'HOLLOW',W)}</g>`},
+earth(n,spheres){let s=`<circle cx="540" cy="760" r="300" fill="${COLD}"/><path d="M380 640 q60 -60 140 -20 q40 60 -20 110 q-80 30 -120 -90z M600 780 q80 -40 130 20 q-20 90 -110 70z" fill="${G}"/>`;
+ const sat=[[200,230],[480,150],[760,190],[930,360],[140,470]].slice(0,n);
+ sat.forEach(([x,y],i)=>{s+=`<g transform="translate(${x} ${y})"><rect x="-22" y="-22" width="44" height="44" fill="${L}"/><rect x="-80" y="-12" width="50" height="24" fill="${Y}"/><rect x="30" y="-12" width="50" height="24" fill="${Y}"/></g>`;
+  if(spheres==='signal')s+=`<line x1="${x}" y1="${y+25}" x2="560" y2="520" stroke="${Y}" stroke-width="5" stroke-dasharray="14 12"/>`;
+  if(spheres==='rings')s+=`<circle cx="${x}" cy="${y}" r="${330+i*20}" fill="none" stroke="${Y}" stroke-width="4" opacity=".55"/>`});
+ if(spheres)s+=`<circle cx="560" cy="510" r="22" fill="${RED}" stroke="${W}" stroke-width="8"/>`;return s},
+clock(){return `<g transform="translate(540 520)"><circle r="240" fill="${L}"/><circle r="200" fill="none" stroke="${N}" stroke-width="10"/><line x1="0" y1="0" x2="0" y2="-150" stroke="${N}" stroke-width="18" stroke-linecap="round"/><line x1="0" y1="0" x2="110" y2="40" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>${T(0,330,64,'RELATIVITY',Y)}</g>`},
+seats(empty,extra){let s=`<path d="M380 120 q160 -80 320 0 v860 h-320z" fill="${P}" stroke="${P2}" stroke-width="10"/>`;let k=0;
+ for(let r=0;r<9;r++)for(let c=0;c<4;c++){const x=420+c*62+(c>1?24:0),y=200+r*82;const e=empty.includes(k);s+=`<rect x="${x}" y="${y}" width="48" height="60" rx="10" fill="${e?'#2a3c58':COLD}" ${e?`stroke="${Y}" stroke-width="5" stroke-dasharray="8 6"`:''}/>`;k++}
+ if(extra)s+=`<g transform="translate(860 520)"><rect x="-110" y="-70" width="220" height="140" rx="16" fill="${Y}"/>${T(0,20,56,'+3',N)}</g>${T(860,660,36,'EXTRA TICKETS',Y)}`;return s},
+voucher(){return `<g transform="translate(540 540) rotate(-6)"><rect x="-330" y="-180" width="660" height="360" rx="30" fill="${Y}"/><rect x="-300" y="-150" width="600" height="300" rx="20" fill="none" stroke="${N}" stroke-width="6" stroke-dasharray="18 12"/>${T(0,-40,70,'TRAVEL VOUCHER',N)}${T(0,80,120,'$$$',N)}</g>`},
+gavel(){return `<g transform="translate(540 560)"><rect x="-240" y="-260" width="480" height="560" rx="24" fill="${L}"/>${[0,1,2,3,4].map(i=>`<rect x="-180" y="${-180+i*80}" width="${360-i*30}" height="26" rx="10" fill="#9fb0c6"/>`).join('')}${T(0,-300,56,'US RULES',Y)}<circle cx="170" cy="230" r="80" fill="${G}"/><path d="M130 230 l30 30 l55 -60" fill="none" stroke="${W}" stroke-width="18"/></g>`},
+wave(kind){const path=(amp,ph,y)=>{let d=`M120 ${y}`;for(let x=120;x<=960;x+=10)d+=` L${x} ${(y+amp*Math.sin((x-120)/60+ph)).toFixed(1)}`;return d};
+ if(kind==='one')return `<path d="${path(120,0,540)}" fill="none" stroke="${Y}" stroke-width="14"/>`;
+ if(kind==='two')return `<path d="${path(110,0,420)}" fill="none" stroke="${Y}" stroke-width="12"/><path d="${path(110,Math.PI,700)}" fill="none" stroke="${COLD}" stroke-width="12"/>${T(540,880,44,'OPPOSITE WAVE',COLD)}`;
+ if(kind==='flat')return `<path d="${path(110,0,540)}" fill="none" stroke="${Y}" stroke-width="8" opacity=".35"/><path d="${path(110,Math.PI,540)}" fill="none" stroke="${COLD}" stroke-width="8" opacity=".35"/><line x1="120" y1="540" x2="960" y2="540" stroke="${W}" stroke-width="16"/>${T(540,760,70,'SILENCE')}`},
+phones(mics){let s=`<path d="M300 560 a240 260 0 0 1 480 0" fill="none" stroke="${L}" stroke-width="40"/><rect x="220" y="520" width="160" height="260" rx="60" fill="${P2}"/><rect x="700" y="520" width="160" height="260" rx="60" fill="${P2}"/>`;
+ if(mics)s+=`<circle cx="230" cy="600" r="20" fill="${Y}"/><circle cx="850" cy="600" r="20" fill="${Y}"/>${[0,1,2].map(i=>`<path d="M${180-i*40} ${560-i*30} a${60+i*40} ${60+i*40} 0 0 0 0 ${80+i*60}" fill="none" stroke="${Y}" stroke-width="6" opacity="${.8-i*.2}"/>`).join('')}`;return s},
+engine(){return D.phones(false)+`<g transform="translate(540 300)"><path d="M-260 0 h420 l100 -40 v80 l-100 -40" fill="${L}"/><path d="M-80 0 l-120 -110 h60 l140 110z" fill="#cfd9e6"/></g>`+T(540,920,44,'STEADY HUM = EASY',Y)},
+fish(state){let s=`<ellipse cx="540" cy="580" rx="340" ry="320" fill="${COLD}" opacity=".25" stroke="${L}" stroke-width="10"/><rect x="330" y="250" width="420" height="40" rx="20" fill="${L}"/>
+ <g transform="translate(540 600)"><ellipse rx="130" ry="80" fill="${HOT}"/><path d="M110 0 l110 -80 v160z" fill="${HOT}"/><circle cx="-70" cy="-20" r="16" fill="${N}"/></g>`;
+ if(state==='timer')s+=`<g transform="translate(540 180)"><rect x="-150" y="-60" width="300" height="110" rx="30" fill="${RED}"/>${T(0,25,72,'3 SEC')}</g>`;
+ if(state==='light')s+=`<circle cx="300" cy="480" r="50" fill="${Y}"/><circle cx="300" cy="480" r="90" fill="${Y}" opacity=".25"/><circle cx="330" cy="760" r="14" fill="#c58b00"/><circle cx="300" cy="780" r="10" fill="#c58b00"/>`;
+ if(state==='months')s+=`<g transform="translate(540 160)">${[0,1,2].map(i=>`<rect x="${-240+i*170}" y="-70" width="140" height="150" rx="14" fill="${L}"/><rect x="${-240+i*170}" y="-70" width="140" height="40" rx="10" fill="${RED}"/>${T(-170+i*170,60,60,i+1,N)}`).join('')}</g>`;
+ if(state==='heart')s+=`<path d="M540 230 c-60 -80 -180 -20 -120 60 l120 110 l120 -110 c60 -80 -60 -140 -120 -60z" fill="${RED}"/>`;return s},
+popcorn(full){seed=5;let s=`<path d="M340 420 h400 l-50 500 h-300z" fill="${W}"/>${[0,1,2,3].map(i=>`<path d="M${370+i*95} 420 l${-8+i*2} 500 h40 l${8-i*2} -500z" fill="${RED}"/>`).join('')}`;
+ for(let i=0;i<28;i++){const x=360+rnd()*360,y=300+rnd()*140;s+=`<circle cx="${x}" cy="${y}" r="${30+rnd()*16}" fill="#fff4cf"/>`}
+ if(full==='price')s+=`<g transform="translate(830 300) rotate(12)"><rect x="-120" y="-70" width="240" height="140" rx="16" fill="${Y}"/>${T(0,25,80,'$$$',N)}</g>`;return s},
+ticket(){return `<g transform="translate(540 540) rotate(-8)"><path d="M-320 -170 h640 v120 a50 50 0 0 0 0 100 v120 h-640 v-120 a50 50 0 0 0 0 -100z" fill="${Y}"/>${T(0,30,90,'ADMIT ONE',N)}</g>`},
+pie(slice,lab){const a=slice*Math.PI*2,x=540+260*Math.sin(a),y=560-260*Math.cos(a);return `<circle cx="540" cy="560" r="260" fill="${P2}"/><path d="M540 560 L540 300 A260 260 0 ${slice>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}z" fill="${Y}"/>${T(540,900,48,lab,Y)}`},
+microwave(){return D.zip}
+};
+
+/* ---------- reels ---------- */
+const R={
+'hrw-002-99-pricing':{tag:'Company Secrets',hs:1,seg:[
+ ['tags',[null],"Why everything ends in <b>.99</b>"],['tags',[null],"One penny apart. Not to your <b>brain</b>"],['eye',[],"We lock onto the <b>first digit</b>"],['tags',['left'],"$3.99 feels like <b>three</b>"],['cart',[9],"The <b>left-digit</b> effect"],['tag',['$3.99','left'],"One cent feels <b>cheaper</b>"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["Stores really don't want you to know why prices end in ninety-nine.","Three ninety-nine and four dollars are one penny apart. Your brain doesn't treat them that way.","We read numbers left to right, and we lock onto the first digit.","So three ninety-nine feels like three dollars and change, not four.","Researchers call it the left-digit effect, and it's been shown to change what people buy.","One cent. That's all it takes to feel cheaper.","Follow for more."]},
+'hrw-003-flush':{tag:'What Happens When',seg:[
+ ['house',[0],"Where your flush <b>actually</b> goes"],['house',[1],"Gravity takes <b>over</b>"],['pipes',[],"Pipes flow <b>downhill</b>"],['plant',[0],"Screens pull out the <b>trash</b>"],['plant',[2],"Bacteria eat the <b>rest</b>"],['plant',[3],"Cleaned, then <b>released</b>"],['river',[],"Some cities <b>drink</b> it again"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["Ever wondered where the water goes after you flush?","The second you flush, gravity takes over. The water drops into a pipe under your house.","That joins bigger and bigger sewer pipes under the street, all sloping downhill.","It ends up at a treatment plant. First, screens pull out the trash.","Then huge tanks let the heavy stuff settle, and bacteria eat the rest.","Finally it's disinfected and released, usually into a river or the ocean.","And some cities clean it so well, they turn it back into drinking water.","Follow for more."]},
+'hrw-004-milk-in-back':{tag:'The Real Reason',hs:1,seg:[
+ ['store',[false],"Why is milk <b>always</b> in the back?"],['store',[false],"Everyone runs in for <b>milk</b>"],['store',[true],"You walk past <b>everything</b>"],['cart',[12],"More aisles, more <b>impulse</b> buys"],['dock',[],"Coolers sit by the <b>loading dock</b>"],['store',[true],"Half logistics, half <b>strategy</b>"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["There's a real reason the milk is always in the very back of the store.","Milk is one of the most common things people run in to grab.","Put it in the back, and you have to walk past everything else to get it.","More aisles walked means more chances to grab something you didn't plan on.","There's a practical reason too. The coolers sit near the loading dock, so cold trucks unload fast.","So it's half logistics, half strategy. And it works.","Follow for more."]},
+'hrw-005-zipper':{tag:'Inside the Machine',seg:[
+ ['zip',['closed'],"How a zipper <b>actually</b> locks"],['tooth',[],"A <b>bump</b> and a hollow"],['zip',['closed'],"The slider is a <b>Y</b>"],['zip',['teeth',true],"Bumps <b>snap</b> into hollows"],['zip',['open'],"A wedge pries them <b>apart</b>"],['zip',['closed'],"Hundreds of tiny <b>hooks</b>"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["This is how a zipper really works.","Every zipper tooth has a little bump on top, and a hollow underneath.","The slider is shaped like a Y. Pull it up, and it squeezes the two rows together at an angle.","Each bump snaps into the hollow above it, locking the rows like a chain.","Pull down, and a small wedge in the middle pries them apart again.","Hundreds of tiny hooks, locked by one sliding wedge.","Follow for more."]},
+'hrw-007-gps':{tag:'Science of Daily Life',seg:[
+ ['earth',[5,null],"How GPS <b>really</b> finds you"],['earth',[5,null],"Satellites <b>12,000</b> miles up"],['earth',[3,'signal'],"Each one sends the <b>exact time</b>"],['earth',[4,'signal'],"Your phone times every <b>signal</b>"],['earth',[4,'rings'],"4 satellites = your <b>spot</b>"],['clock',[],"Fixed by <b>Einstein</b>"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["Your phone knows exactly where you are. Here's how.","There are dozens of GPS satellites circling Earth, about twelve thousand miles up.","Each one constantly broadcasts the exact time, and its position.","Your phone hears those signals, and measures how long each one took to arrive.","Time tells it the distance. With four or more satellites, it can pin down exactly where you are.","Crazy part: the satellites' clocks have to correct for Einstein's relativity, or your map would drift miles off every day.","Follow for more."]},
+'hrw-006-overbooking':{tag:'The Real Reason',hs:1,seg:[
+ ['seats',[[3,9,22,30],false],"Airlines sell seats they <b>don't have</b>"],['seats',[[3,9,22,30],false],"Some people never <b>show up</b>"],['seats',[[3,9,22,30],false],"Empty seat = <b>lost money</b>"],['seats',[[],true],"So they sell <b>extra</b> tickets"],['voucher',[],"Everyone shows? <b>Vouchers</b>"],['gavel',[],"Bumped? There are <b>rules</b>"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["Airlines sell more seats than the plane actually has. On purpose.","On almost every flight, some people just don't show up.","An empty seat is money the airline never gets back.","So airlines use years of data to predict how many people will no-show, and sell a few extra tickets.","When everyone does show up, they ask for volunteers, and offer vouchers or cash.","And in the US, if you're bumped against your will, there are rules about what they owe you.","Follow for more."]},
+'hrw-009-noise-cancelling':{tag:'Inside the Machine',seg:[
+ ['phones',[false],"How headphones <b>erase</b> sound"],['wave',['one'],"Sound is a <b>wave</b>"],['phones',[true],"Tiny mics <b>listen</b>"],['wave',['two'],"A chip makes the <b>opposite</b>"],['wave',['flat'],"They <b>cancel</b> out"],['engine',[],"Best on <b>steady</b> sounds"],['wave',['two'],"Fighting noise with <b>noise</b>"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["Here's how noise-cancelling headphones make sound disappear.","Sound is just a wave of air pressure, moving up and down.","Tiny microphones on your headphones listen to the noise around you.","A chip instantly creates the exact opposite wave.","When the two meet, they cancel each other out. Silence.","It works best on steady sounds, like an airplane engine. Voices are harder.","Your headphones are fighting noise, with more noise.","Follow for more."]},
+'hrw-008-goldfish-myth':{tag:'Myths Busted',hs:1,seg:[
+ ['fish',['timer'],"The goldfish memory <b>myth</b>"],['fish',['timer'],"“3 seconds” is <b>everywhere</b>"],['fish',['light'],"Goldfish can be <b>trained</b>"],['fish',['months'],"They remember for <b>months</b>"],['fish',['heart'],"Yours probably <b>remembers</b> you"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["Everybody says goldfish have a three-second memory. It's not true.","The three-second memory thing gets repeated everywhere.","But scientists have trained goldfish to respond to sounds, lights, and even push levers for food.","And they remembered what they learned for months.","Your goldfish probably remembers you better than you think.","Follow for more."]},
+'hrw-010-movie-popcorn':{tag:'Company Secrets',hs:1,seg:[
+ ['popcorn',['price'],"Why popcorn costs <b>so much</b>"],['ticket',[],"It's not the <b>tickets</b>"],['pie',[.6,'STUDIO TAKES A BIG CUT'],"Studios take a big <b>cut</b>"],['pie',[.95,'THEATER KEEPS THE SNACKS'],"Theaters keep the <b>snacks</b>"],['popcorn',['price'],"Cheap to make, big <b>markup</b>"],['popcorn',[null],"Popcorn pays for the <b>movie</b>"],['logo',[],"Follow for <b>more</b>"]],
+ spoken:["There's a reason movie theater popcorn costs so much.","You'd think theaters make their money on tickets. Mostly, they don't.","A big chunk of every ticket goes to the movie studio, especially on opening weekend.","But the theater keeps almost all of the snack money.","And popcorn costs very little to make. That markup is what keeps the lights on.","Your popcorn is basically paying for the movie.","Follow for more."]}
+};
+window.R=R;
+function show(id,i){const r=R[id],[fn,args,cap]=r.seg[i];const st=document.getElementById('stage');st.className=r.hs?'hs':'';
+ const body=fn==='logo'?logo():(fn==='pie'?'':'')+D[fn](...args);
+ st.innerHTML=(fn!=='logo'?`<div class="tag">${r.tag}</div>`:'')+`<svg class="sc" viewBox="0 0 1080 1080">${arrowDef(Y)}${arrowDef(W)}${body}</svg><div class="cap">${cap}</div><div class="hd">@howitreallyworks.daily</div>`}
+window.show=show;
+</script></body></html>
