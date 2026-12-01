@@ -1,0 +1,42 @@
+{
+ "id": "hrw-007-gps",
+ "type": "reel",
+ "post_at": "2026-12-01T08:00:00-05:00",
+ "caption": "Your blue dot depends on Einstein. Seriously. 🛰️📍\n\nDid you know this?\n\n#howthingswork #science #space #technology #explained",
+ "media": [],
+ "status": "queued",
+ "voice": "Hartley (ElevenLabs)",
+ "build": {
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/NIsR7ywuQ8lns5DIO06b/MDqvOM1ANrU74XA15KN8/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=foL4Mof_DJE7wYd-XOitXTM8cBQ=",
+  "segments": [
+   {
+    "frame": "media/hrw-007-gps/f01.png",
+    "weight": 67
+   },
+   {
+    "frame": "media/hrw-007-gps/f02.png",
+    "weight": 94
+   },
+   {
+    "frame": "media/hrw-007-gps/f03.png",
+    "weight": 76
+   },
+   {
+    "frame": "media/hrw-007-gps/f04.png",
+    "weight": 90
+   },
+   {
+    "frame": "media/hrw-007-gps/f05.png",
+    "weight": 116
+   },
+   {
+    "frame": "media/hrw-007-gps/f06.png",
+    "weight": 134
+   },
+   {
+    "frame": "media/hrw-007-gps/f07.png",
+    "weight": 24
+   }
+  ]
+ }
+}

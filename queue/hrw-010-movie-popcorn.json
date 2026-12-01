@@ -1,0 +1,42 @@
+{
+ "id": "hrw-010-movie-popcorn",
+ "type": "reel",
+ "post_at": "2026-12-01T20:00:00-05:00",
+ "caption": "The real business of movie theaters isn't movies. 🍿\n\nDo you still buy the popcorn?\n\n#movies #business #hiddenreasons #didyouknow #moneyfacts",
+ "media": [],
+ "status": "queued",
+ "voice": "Hartley (ElevenLabs)",
+ "build": {
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/Xxq1IEWj0JFSiElWFCxi/xY88F4l6pzqQ9X71wD71/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=yXKkls6eOtxor3MykeB03FuwKig=",
+  "segments": [
+   {
+    "frame": "media/hrw-010-movie-popcorn/f01.png",
+    "weight": 61
+   },
+   {
+    "frame": "media/hrw-010-movie-popcorn/f02.png",
+    "weight": 89
+   },
+   {
+    "frame": "media/hrw-010-movie-popcorn/f03.png",
+    "weight": 96
+   },
+   {
+    "frame": "media/hrw-010-movie-popcorn/f04.png",
+    "weight": 60
+   },
+   {
+    "frame": "media/hrw-010-movie-popcorn/f05.png",
+    "weight": 95
+   },
+   {
+    "frame": "media/hrw-010-movie-popcorn/f06.png",
+    "weight": 55
+   },
+   {
+    "frame": "media/hrw-010-movie-popcorn/f07.png",
+    "weight": 24
+   }
+  ]
+ }
+}

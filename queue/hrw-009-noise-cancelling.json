@@ -1,0 +1,46 @@
+{
+ "id": "hrw-009-noise-cancelling",
+ "type": "reel",
+ "post_at": "2026-12-01T13:00:00-05:00",
+ "caption": "They don't block sound. They cancel it. 🎧\n\nDid you know this is how they work?\n\n#howthingswork #technology #science #headphones #explained",
+ "media": [],
+ "status": "queued",
+ "voice": "Hartley (ElevenLabs)",
+ "build": {
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/u0XzUvAJ6g013870msA7/a22CBoaCOfgypM96Z5gS/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=Yp67HxZ-RNQhxoST6FDFYnMmTtQ=",
+  "segments": [
+   {
+    "frame": "media/hrw-009-noise-cancelling/f01.png",
+    "weight": 68
+   },
+   {
+    "frame": "media/hrw-009-noise-cancelling/f02.png",
+    "weight": 69
+   },
+   {
+    "frame": "media/hrw-009-noise-cancelling/f03.png",
+    "weight": 75
+   },
+   {
+    "frame": "media/hrw-009-noise-cancelling/f04.png",
+    "weight": 57
+   },
+   {
+    "frame": "media/hrw-009-noise-cancelling/f05.png",
+    "weight": 75
+   },
+   {
+    "frame": "media/hrw-009-noise-cancelling/f06.png",
+    "weight": 95
+   },
+   {
+    "frame": "media/hrw-009-noise-cancelling/f07.png",
+    "weight": 64
+   },
+   {
+    "frame": "media/hrw-009-noise-cancelling/f08.png",
+    "weight": 24
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "hrw-008-goldfish-myth",
+ "type": "reel",
+ "post_at": "2026-12-01T17:00:00-05:00",
+ "caption": "Goldfish have been done dirty. 🐠\n\nWhat other myth should we bust?\n\n#mythbusting #animals #science #didyouknow #funfacts",
+ "media": [],
+ "status": "queued",
+ "voice": "Hartley (ElevenLabs)",
+ "build": {
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/tRXpo6ni6jGB53HB6TpZ/lGolnNF1obJUpe0fWZvP/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=iBrVWGwuPHLDkNECCNJYdbXleHQ=",
+  "segments": [
+   {
+    "frame": "media/hrw-008-goldfish-myth/f01.png",
+    "weight": 82
+   },
+   {
+    "frame": "media/hrw-008-goldfish-myth/f02.png",
+    "weight": 63
+   },
+   {
+    "frame": "media/hrw-008-goldfish-myth/f03.png",
+    "weight": 113
+   },
+   {
+    "frame": "media/hrw-008-goldfish-myth/f04.png",
+    "weight": 57
+   },
+   {
+    "frame": "media/hrw-008-goldfish-myth/f05.png",
+    "weight": 67
+   },
+   {
+    "frame": "media/hrw-008-goldfish-myth/f06.png",
+    "weight": 24
+   }
+  ]
+ }
+}

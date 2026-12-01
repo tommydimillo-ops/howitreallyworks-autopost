@@ -1,0 +1,46 @@
+{
+ "id": "hrw-003-flush",
+ "type": "reel",
+ "post_at": "2026-11-30T21:30:00-05:00",
+ "caption": "Every flush takes the same journey. 🚽➡️🌊\n\nWould you drink recycled water?\n\n#howthingswork #engineering #infrastructure #didyouknow #explained",
+ "media": [],
+ "status": "queued",
+ "voice": "Hartley (ElevenLabs)",
+ "build": {
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/6zkqJvn5mDpEcyY1MTJA/KDC1eeR5NEeISZfOSble/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=MbMgldhpe-6G82BcInP7_z7eOyY=",
+  "segments": [
+   {
+    "frame": "media/hrw-003-flush/f01.png",
+    "weight": 59
+   },
+   {
+    "frame": "media/hrw-003-flush/f02.png",
+    "weight": 107
+   },
+   {
+    "frame": "media/hrw-003-flush/f03.png",
+    "weight": 92
+   },
+   {
+    "frame": "media/hrw-003-flush/f04.png",
+    "weight": 87
+   },
+   {
+    "frame": "media/hrw-003-flush/f05.png",
+    "weight": 82
+   },
+   {
+    "frame": "media/hrw-003-flush/f06.png",
+    "weight": 85
+   },
+   {
+    "frame": "media/hrw-003-flush/f07.png",
+    "weight": 84
+   },
+   {
+    "frame": "media/hrw-003-flush/f08.png",
+    "weight": 24
+   }
+  ]
+ }
+}

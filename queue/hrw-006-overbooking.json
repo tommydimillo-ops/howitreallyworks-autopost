@@ -1,0 +1,42 @@
+{
+ "id": "hrw-006-overbooking",
+ "type": "reel",
+ "post_at": "2026-12-01T11:00:00-05:00",
+ "caption": "That 'flight is oversold' announcement isn't an accident. ✈️\n\nWould you take the voucher?\n\n#travel #travelhacks #airlines #hiddenreasons #didyouknow",
+ "media": [],
+ "status": "queued",
+ "voice": "Hartley (ElevenLabs)",
+ "build": {
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/ipLVnDoXEyPiBQ37PaoZ/OkWEni7E15qjuDYReawH/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=8kH-sWFuOuzZt284vECmfLJTUw0=",
+  "segments": [
+   {
+    "frame": "media/hrw-006-overbooking/f01.png",
+    "weight": 81
+   },
+   {
+    "frame": "media/hrw-006-overbooking/f02.png",
+    "weight": 67
+   },
+   {
+    "frame": "media/hrw-006-overbooking/f03.png",
+    "weight": 59
+   },
+   {
+    "frame": "media/hrw-006-overbooking/f04.png",
+    "weight": 112
+   },
+   {
+    "frame": "media/hrw-006-overbooking/f05.png",
+    "weight": 96
+   },
+   {
+    "frame": "media/hrw-006-overbooking/f06.png",
+    "weight": 107
+   },
+   {
+    "frame": "media/hrw-006-overbooking/f07.png",
+    "weight": 24
+   }
+  ]
+ }
+}
