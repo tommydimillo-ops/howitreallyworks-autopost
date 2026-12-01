@@ -368,6 +368,19 @@ def run(check_only=False):
     qdir = QUEUE_DIR / "queue"
     items = sorted(qdir.glob("*.json")) if qdir.exists() else []
 
+    # Build videos as soon as they are queued: voiceover links expire within hours.
+    for path in items:
+        it = json.loads(path.read_text())
+        if it.get("status", "queued") == "queued" and it.get("build") and not it.get("media"):
+            log(f"Pre-building {it['id']}")
+            try:
+                build_video(it)
+            except Exception as e:
+                it.update(status="failed", error=f"build: {type(e).__name__}: {e}"[:500])
+                log(f"  build failed: {e}")
+            save(it, path)
+            commit_push(f"autopost: built {it['id']}")
+
     # GitHub's cron is unreliable, so a run also waits for items due in the
     # next WAIT_MIN minutes (runs are started hourly by the sync task's tick).
     wait_min = int(os.environ.get("WAIT_MIN", "75"))
