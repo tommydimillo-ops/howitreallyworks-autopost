@@ -3,7 +3,12 @@
  "type": "reel",
  "post_at": "2026-12-01T08:00:00-05:00",
  "caption": "Your blue dot depends on Einstein. Seriously. 🛰️📍\n\nDid you know this?\n\n#howthingswork #science #space #technology #explained",
- "media": [],
+ "media": [
+  {
+   "file": "media/hrw-007-gps/1.mp4",
+   "kind": "video"
+  }
+ ],
  "status": "queued",
  "voice": "Hartley (ElevenLabs)",
  "build": {
