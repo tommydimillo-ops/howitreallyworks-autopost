@@ -3,7 +3,12 @@
  "type": "reel",
  "post_at": "2026-12-01T11:00:00-05:00",
  "caption": "That 'flight is oversold' announcement isn't an accident. ✈️\n\nWould you take the voucher?\n\n#travel #travelhacks #airlines #hiddenreasons #didyouknow",
- "media": [],
+ "media": [
+  {
+   "file": "media/hrw-006-overbooking/1.mp4",
+   "kind": "video"
+  }
+ ],
  "status": "queued",
  "voice": "Hartley (ElevenLabs)",
  "build": {
