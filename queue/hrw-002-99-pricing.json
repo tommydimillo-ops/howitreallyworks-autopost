@@ -9,7 +9,7 @@
    "kind": "video"
   }
  ],
- "status": "posting",
+ "status": "posted",
  "voice": "Hartley (ElevenLabs)",
  "build": {
   "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/Wgtvs2cuplois2pJiQt0/Ft6LiT3ur7diT7gdT4G8/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=MJdMVU0QEiL1p2qdh86Kj9pA7X0=",
@@ -45,5 +45,8 @@
   ]
  },
  "attempts": 1,
- "posting_since": "2026-12-01T02:10:00.111855+00:00"
+ "ig_media_id": "18059964599581711",
+ "permalink": "https://www.instagram.com/reel/DgY39cLhSgY/",
+ "posted_at": "2026-12-01T02:10:36.031188+00:00",
+ "error": ""
 }
