@@ -3,7 +3,12 @@
  "type": "reel",
  "post_at": "2026-12-01T13:00:00-05:00",
  "caption": "They don't block sound. They cancel it. 🎧\n\nDid you know this is how they work?\n\n#howthingswork #technology #science #headphones #explained",
- "media": [],
+ "media": [
+  {
+   "file": "media/hrw-009-noise-cancelling/1.mp4",
+   "kind": "video"
+  }
+ ],
  "status": "queued",
  "voice": "Hartley (ElevenLabs)",
  "build": {
