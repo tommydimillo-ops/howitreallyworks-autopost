@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0E1A2B}
+#stage{position:relative;width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%,#1d3a63 0%,#0E1A2B 62%,#081221 100%)}
+svg.sc{position:absolute;left:0;top:180px;width:1080px;height:1080px}
+.cap{position:absolute;left:70px;right:70px;top:1330px;text-align:center;font:900 92px/1.04 Archivo,Arial Black,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 6px 0 #00000055}
+.cap b{color:#FFD23F;font-weight:900}
+.tag{position:absolute;left:70px;top:110px;font:600 34px Inter,Arial,sans-serif;color:#FFD23F;background:#FFD23F1f;border:2px solid #FFD23F66;border-radius:40px;padding:10px 26px}
+.hd{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 36px Inter,Arial,sans-serif;color:#c7d2e0}
+.step{position:absolute;right:70px;top:118px;font:600 30px Inter,Arial,sans-serif;color:#8ea2bd}
+</style></head><body><div id="stage"></div>
+<script>
+const Y='#FFD23F',N='#0E1A2B',W='#ffffff',HOT='#ff7a1a',COLD='#4fa3ff';
+const CAPS=[
+ 'What your microwave is <b>really</b> doing',
+ 'It’s not heating the air. It’s <b>shaking</b> the water',
+ 'Water molecules flip <b>billions</b> of times a second',
+ 'That motion turns into <b>heat</b>',
+ 'Waves reach only <b>1–2 inches</b>',
+ 'The middle heats <b>slower</b>',
+ 'Stir and let it <b>stand</b>',
+ 'Now you know why the <b>cold spot</b> is there',
+ 'Follow for <b>more</b>'];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function microwave(open,waves){
+ let s=`<rect x="140" y="260" width="800" height="520" rx="46" fill="#1b2f4d" stroke="#2c4a75" stroke-width="10"/>
+ <rect x="190" y="310" width="520" height="420" rx="26" fill="${open?'#0a1626':'#122744'}" stroke="#36588a" stroke-width="8"/>
+ <rect x="745" y="320" width="150" height="400" rx="20" fill="#14263f"/>`;
+ for(let i=0;i<6;i++)s+=`<rect x="775" y="${350+i*48}" width="90" height="26" rx="8" fill="#2c4a75"/>`;
+ s+=`<circle cx="820" cy="670" r="28" fill="${Y}"/>`;
+ if(!open){s+=`<rect x="210" y="330" width="480" height="380" rx="18" fill="${Y}" opacity=".16"/><ellipse cx="450" cy="640" rx="150" ry="26" fill="#000" opacity=".35"/><path d="M330 600 q120 -90 240 0 v30 q-120 40 -240 0z" fill="#e8eef7"/><path d="M345 600 q105 -60 210 0" fill="#f4a24a"/>`}
+ if(waves){for(let k=0;k<4;k++){let d='M210 '+(380+k*80);for(let x=210;x<=690;x+=30)d+=` Q${x+15} ${380+k*80+(x/30%2?-22:22)} ${x+30} ${380+k*80}`;s+=`<path d="${d}" fill="none" stroke="${Y}" stroke-width="7" opacity="${.9-k*.15}" stroke-linecap="round"/>`}
+  s+=`<ellipse cx="450" cy="690" rx="150" ry="22" fill="#000" opacity=".35"/><path d="M330 650 q120 -80 240 0 v28 q-120 38 -240 0z" fill="#e8eef7"/>`}
+ return s;
+}
+function molecule(x,y,r,rot,glow){
+ return `<g transform="translate(${x} ${y}) rotate(${rot})">${glow?`<circle r="${r*2.1}" fill="${HOT}" opacity=".28"/>`:''}
+ <circle r="${r}" fill="${glow?'#ff5a3c':'#e9415a'}"/><circle cx="${-r*1.05}" cy="${r*.8}" r="${r*.58}" fill="#f2f6fb"/><circle cx="${r*1.05}" cy="${r*.8}" r="${r*.58}" fill="#f2f6fb"/></g>`;
+}
+function molecules(glow){
+ seed=11;let s='';
+ for(let i=0;i<14;i++){const x=150+rnd()*780,y=180+rnd()*700,r=34+rnd()*22,rot=rnd()*360;s+=molecule(x,y,r,rot,glow);
+  if(!glow&&i%2==0)s+=`<path d="M${x-70} ${y-70} a100 100 0 0 1 140 0" fill="none" stroke="${Y}" stroke-width="7" marker-end="url(#ar)"/>`}
+ return `<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="${Y}"/></marker></defs>`+s;
+}
+function bowl(mode){
+ let s=`<defs><radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="${mode==='even'?0:.45}" stop-color="${mode==='even'?HOT:COLD}"/><stop offset="${mode==='even'?1:.62}" stop-color="${HOT}"/></radialGradient></defs>
+ <path d="M140 420 h800 q-30 380 -400 380 q-370 0 -400 -380z" fill="#e8eef7"/><path d="M175 440 h730 q-35 320 -365 320 q-330 0 -365 -320z" fill="url(#hg)"/>
+ <rect x="120" y="400" width="840" height="34" rx="17" fill="#cfd9e6"/>`;
+ if(mode==='depth'){s+=`<line x1="200" y1="470" x2="300" y2="470" stroke="${W}" stroke-width="6"/><text x="250" y="455" fill="${W}" font-family="Inter" font-size="48" font-weight="700" text-anchor="middle">1–2 in</text>`}
+ if(mode==='inward'){for(const [x1,y1,x2,y2] of [[220,520,410,580],[860,520,670,580],[540,770,540,660]])s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${W}" stroke-width="10" marker-end="url(#ar2)" stroke-linecap="round"/>`;
+  s=`<defs><marker id="ar2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="${W}"/></marker></defs>`+s}
+ if(mode==='even'){s+=`<g transform="translate(560 120) rotate(28)"><rect x="-22" y="0" width="44" height="420" rx="22" fill="#cfd9e6"/><ellipse cx="0" cy="440" rx="62" ry="40" fill="#cfd9e6"/></g>`;
+  for(let i=0;i<3;i++)s+=`<path d="M${330+i*150} 330 q20 -50 0 -100 q-20 -50 0 -100" fill="none" stroke="${W}" stroke-width="8" opacity=".7" stroke-linecap="round"/>`}
+ if(mode==='spot'){s+=`<circle cx="540" cy="560" r="120" fill="none" stroke="${Y}" stroke-width="12" stroke-dasharray="26 18"/><text x="540" y="350" fill="${Y}" font-family="Archivo, Arial Black, Arial, sans-serif" font-size="64" font-weight="900" text-anchor="middle">COLD SPOT</text>`}
+ return s;
+}
+function logo(){
+ let s='<g transform="translate(540 520)">';for(let a=0;a<360;a+=45)s+=`<rect x="-40" y="-330" width="80" height="96" rx="16" fill="${Y}" transform="rotate(${a})"/>`;
+ return s+`<circle r="250" fill="${Y}"/><circle r="190" fill="${N}"/><text y="100" text-anchor="middle" font-family="Archivo, Arial Black, Arial, sans-serif" font-weight="900" font-size="300" fill="${W}">?</text></g>`;
+}
+const SC=[()=>microwave(false,false),()=>microwave(true,true),()=>molecules(false),()=>molecules(true),()=>bowl('depth'),()=>bowl('inward'),()=>bowl('even'),()=>bowl('spot'),()=>logo()];
+function show(i){
+ document.getElementById('stage').innerHTML=(i<8?'<div class="tag">Inside the Machine</div>':'')+
+ `<svg class="sc" viewBox="0 0 1080 1080">${SC[i]()}</svg><div class="cap">${CAPS[i]}</div><div class="hd">@howitreallyworks.daily</div>`;
+}
+window.show=show;show(+(location.hash.slice(1)||0));
+</script></body></html>
