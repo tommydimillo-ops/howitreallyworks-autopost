@@ -14,11 +14,13 @@ Review inbox (Keep / Skip / change notes): https://claude.ai/artifact/6gN3sQWpMt
 5. **Queue** – `autopost/enqueue.py` adds the finished Reel to the `autopost` branch with a post time.
 6. **Post** – `.github/workflows/autopost.yml` runs every 10 minutes and `autopost/publish.py` posts anything due. Anything Tommy skips is marked `cancelled` and never posts.
 
-## Daily slots (Eastern)
+## Daily slots (Eastern) – 5 a day from Dec 1, 2026
 
-- 9:00 – How-It-Works
-- 13:00 – Hidden Secrets
-- 19:00 – alternates
+- 8:00 – How-It-Works
+- 11:00 – Hidden Secrets
+- 13:00 – How-It-Works
+- 17:00 – Hidden Secrets
+- 20:00 – alternates
 
 ## Secrets this repo needs (Settings → Secrets and variables → Actions)
 

@@ -8,7 +8,7 @@ How everyday things actually work, and the hidden reasons and secrets behind the
 
 ## Mix
 - 60% How-It-Works, 40% Hidden Secrets
-- Slots: 9am How-It-Works, 1pm Hidden Secrets, 7pm alternates
+- 5 Reels a day from Dec 1, 2026 (Eastern): 8am How-It-Works, 11am Hidden Secrets, 1pm How-It-Works, 5pm Hidden Secrets, 8pm alternates
 
 ## Series
 - Inside the Machine (B) – what's happening inside a common device
@@ -45,5 +45,5 @@ How everyday things actually work, and the hidden reasons and secrets behind the
 - It names or accuses a specific company of something not publicly documented
 
 ## Volume
-Start at 3/day. Raise only if average watch time holds after two weeks. Never more than 25/day.
+5/day (Tommy's call, Nov 30 2026). Raise only if average watch time holds after two weeks. Never more than 25/day.
 Use Instagram's AI label whenever visuals are realistic AI.

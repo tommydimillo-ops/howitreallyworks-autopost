@@ -8,7 +8,7 @@
    "id": "hrw-001-microwave",
    "type": "how-it-works",
    "series": "Inside the Machine",
-   "slot": "9am",
+   "slot": "8am",
    "length_s": 32,
    "hook_spoken": "Here's what's actually happening inside your microwave right now.",
    "hook_on_screen": "What your microwave is REALLY doing",
@@ -43,13 +43,15 @@
    ],
    "sources": [],
    "fact_check": "standard science; confirm 1 source before render",
-   "status": "draft"
+   "status": "draft",
+   "day": "Tue Dec 1",
+   "post_at": "2026-12-01T08:00:00-05:00"
   },
   {
    "id": "hrw-002-99-pricing",
    "type": "hidden-secrets",
    "series": "Company Secrets",
-   "slot": "1pm",
+   "slot": "11am",
    "length_s": 22,
    "hook_spoken": "Stores really don't want you to know why prices end in 99.",
    "hook_on_screen": "Why EVERYTHING ends in .99",
@@ -83,13 +85,15 @@
     "https://ama.org/marketing-news/digits-to-the-left"
    ],
    "fact_check": "2 sources attached",
-   "status": "draft"
+   "status": "draft",
+   "day": "Tue Dec 1",
+   "post_at": "2026-12-01T11:00:00-05:00"
   },
   {
    "id": "hrw-003-flush",
    "type": "how-it-works",
    "series": "What Happens When",
-   "slot": "7pm",
+   "slot": "1pm",
    "length_s": 35,
    "hook_spoken": "Ever wondered where the water goes after you flush?",
    "hook_on_screen": "Where your flush ACTUALLY goes",
@@ -124,13 +128,15 @@
    ],
    "sources": [],
    "fact_check": "standard science; confirm 1 source before render",
-   "status": "draft"
+   "status": "draft",
+   "day": "Tue Dec 1",
+   "post_at": "2026-12-01T13:00:00-05:00"
   },
   {
    "id": "hrw-004-milk-in-back",
    "type": "hidden-secrets",
    "series": "The Real Reason",
-   "slot": "1pm",
+   "slot": "5pm",
    "length_s": 24,
    "hook_spoken": "There's a real reason the milk is always in the very back of the store.",
    "hook_on_screen": "Why is milk ALWAYS in the back?",
@@ -161,13 +167,15 @@
    ],
    "sources": [],
    "fact_check": "standard science; confirm 1 source before render",
-   "status": "draft"
+   "status": "draft",
+   "day": "Tue Dec 1",
+   "post_at": "2026-12-01T17:00:00-05:00"
   },
   {
    "id": "hrw-005-zipper",
    "type": "how-it-works",
    "series": "Inside the Machine",
-   "slot": "9am",
+   "slot": "8pm",
    "length_s": 28,
    "hook_spoken": "This is how a zipper really works.",
    "hook_on_screen": "How a zipper ACTUALLY locks",
@@ -198,13 +206,55 @@
    ],
    "sources": [],
    "fact_check": "standard science; confirm 1 source before render",
-   "status": "draft"
+   "status": "draft",
+   "day": "Tue Dec 1",
+   "post_at": "2026-12-01T20:00:00-05:00"
+  },
+  {
+   "id": "hrw-007-gps",
+   "type": "how-it-works",
+   "series": "Science of Daily Life",
+   "slot": "8am",
+   "length_s": 36,
+   "hook_spoken": "Your phone knows exactly where you are. Here's how.",
+   "hook_on_screen": "How GPS REALLY finds you",
+   "script": [
+    {
+     "line": "There are dozens of GPS satellites circling Earth, about 12,000 miles up.",
+     "visual": "Earth with satellites orbiting"
+    },
+    {
+     "line": "Each one constantly broadcasts the exact time and its position.",
+     "visual": "Pulses radiating from each satellite with clock icons"
+    },
+    {
+     "line": "Your phone hears those signals and measures how long each one took to arrive.",
+     "visual": "Signals traveling to a phone, stopwatch counting"
+    },
+    {
+     "line": "Time tells it the distance. With four or more satellites, it can pin down exactly where you are.",
+     "visual": "Spheres from four satellites intersecting at one point on a map"
+    }
+   ],
+   "payoff": "Crazy part: the satellites' clocks have to correct for Einstein's relativity, or your map would drift miles off every day.",
+   "outro": "Follow for more.",
+   "caption": "Your blue dot depends on Einstein. Seriously. 🛰️📍\n\nDid you know this?\n\n#howthingswork #science #space #technology #explained",
+   "claims_to_check": [
+    "GPS satellites orbit roughly 20,200 km (about 12,550 mi) up",
+    "Receivers use signal travel time from 4+ satellites",
+    "Relativity corrections (~38 microseconds/day) prevent errors growing by ~10 km per day"
+   ],
+   "sources": [],
+   "fact_check": "standard science; confirm 1 source before render",
+   "status": "draft",
+   "day": "Wed Dec 2",
+   "post_at": "2026-12-02T08:00:00-05:00"
   },
   {
    "id": "hrw-006-overbooking",
    "type": "hidden-secrets",
    "series": "The Real Reason",
-   "slot": "7pm",
+   "slot": "11am",
    "length_s": 27,
    "hook_spoken": "Airlines sell more seats than the plane actually has. On purpose.",
    "hook_on_screen": "Why airlines sell seats they DON'T have",
@@ -238,86 +288,15 @@
     "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-250"
    ],
    "fact_check": "2 sources attached",
-   "status": "draft"
-  },
-  {
-   "id": "hrw-007-gps",
-   "type": "how-it-works",
-   "series": "Science of Daily Life",
-   "slot": "9am",
-   "length_s": 36,
-   "hook_spoken": "Your phone knows exactly where you are. Here's how.",
-   "hook_on_screen": "How GPS REALLY finds you",
-   "script": [
-    {
-     "line": "There are dozens of GPS satellites circling Earth, about 12,000 miles up.",
-     "visual": "Earth with satellites orbiting"
-    },
-    {
-     "line": "Each one constantly broadcasts the exact time and its position.",
-     "visual": "Pulses radiating from each satellite with clock icons"
-    },
-    {
-     "line": "Your phone hears those signals and measures how long each one took to arrive.",
-     "visual": "Signals traveling to a phone, stopwatch counting"
-    },
-    {
-     "line": "Time tells it the distance. With four or more satellites, it can pin down exactly where you are.",
-     "visual": "Spheres from four satellites intersecting at one point on a map"
-    }
-   ],
-   "payoff": "Crazy part: the satellites' clocks have to correct for Einstein's relativity, or your map would drift miles off every day.",
-   "outro": "Follow for more.",
-   "caption": "Your blue dot depends on Einstein. Seriously. 🛰️📍\n\nDid you know this?\n\n#howthingswork #science #space #technology #explained",
-   "claims_to_check": [
-    "GPS satellites orbit roughly 20,200 km (about 12,550 mi) up",
-    "Receivers use signal travel time from 4+ satellites",
-    "Relativity corrections (~38 microseconds/day) prevent errors growing by ~10 km per day"
-   ],
-   "sources": [],
-   "fact_check": "standard science; confirm 1 source before render",
-   "status": "draft"
-  },
-  {
-   "id": "hrw-008-goldfish-myth",
-   "type": "hidden-secrets",
-   "series": "Myths Busted",
-   "slot": "1pm",
-   "length_s": 20,
-   "hook_spoken": "Everybody says goldfish have a three-second memory. It's not true.",
-   "hook_on_screen": "The goldfish memory MYTH",
-   "script": [
-    {
-     "line": "The '3-second memory' thing gets repeated everywhere.",
-     "visual": "Goldfish in a bowl, a '3 sec' timer over its head"
-    },
-    {
-     "line": "But scientists have trained goldfish to respond to sounds, lights, and even push levers for food.",
-     "visual": "Goldfish swimming to a light to get food"
-    },
-    {
-     "line": "And they remembered what they learned for months.",
-     "visual": "Calendar pages flipping, the fish still swimming to the light"
-    }
-   ],
-   "payoff": "Your goldfish probably remembers you better than you think.",
-   "outro": "Follow for more.",
-   "caption": "Goldfish have been done dirty. 🐠\n\nWhat other myth should we bust?\n\n#mythbusting #animals #science #didyouknow #funfacts",
-   "claims_to_check": [
-    "Studies show goldfish can be trained and retain learned behaviour for weeks to months"
-   ],
-   "sources": [
-    "https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory",
-    "https://www.discovermagazine.com/planet-earth/goldfish-may-have-longer-memories-than-just-three-seconds"
-   ],
-   "fact_check": "2 sources attached",
-   "status": "draft"
+   "status": "draft",
+   "day": "Wed Dec 2",
+   "post_at": "2026-12-02T11:00:00-05:00"
   },
   {
    "id": "hrw-009-noise-cancelling",
    "type": "how-it-works",
    "series": "Inside the Machine",
-   "slot": "9am",
+   "slot": "1pm",
    "length_s": 30,
    "hook_spoken": "Here's how noise-cancelling headphones make sound disappear.",
    "hook_on_screen": "How headphones ERASE sound",
@@ -352,13 +331,52 @@
    ],
    "sources": [],
    "fact_check": "standard science; confirm 1 source before render",
-   "status": "draft"
+   "status": "draft",
+   "day": "Wed Dec 2",
+   "post_at": "2026-12-02T13:00:00-05:00"
+  },
+  {
+   "id": "hrw-008-goldfish-myth",
+   "type": "hidden-secrets",
+   "series": "Myths Busted",
+   "slot": "5pm",
+   "length_s": 20,
+   "hook_spoken": "Everybody says goldfish have a three-second memory. It's not true.",
+   "hook_on_screen": "The goldfish memory MYTH",
+   "script": [
+    {
+     "line": "The '3-second memory' thing gets repeated everywhere.",
+     "visual": "Goldfish in a bowl, a '3 sec' timer over its head"
+    },
+    {
+     "line": "But scientists have trained goldfish to respond to sounds, lights, and even push levers for food.",
+     "visual": "Goldfish swimming to a light to get food"
+    },
+    {
+     "line": "And they remembered what they learned for months.",
+     "visual": "Calendar pages flipping, the fish still swimming to the light"
+    }
+   ],
+   "payoff": "Your goldfish probably remembers you better than you think.",
+   "outro": "Follow for more.",
+   "caption": "Goldfish have been done dirty. 🐠\n\nWhat other myth should we bust?\n\n#mythbusting #animals #science #didyouknow #funfacts",
+   "claims_to_check": [
+    "Studies show goldfish can be trained and retain learned behaviour for weeks to months"
+   ],
+   "sources": [
+    "https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory",
+    "https://www.discovermagazine.com/planet-earth/goldfish-may-have-longer-memories-than-just-three-seconds"
+   ],
+   "fact_check": "2 sources attached",
+   "status": "draft",
+   "day": "Wed Dec 2",
+   "post_at": "2026-12-02T17:00:00-05:00"
   },
   {
    "id": "hrw-010-movie-popcorn",
    "type": "hidden-secrets",
    "series": "Company Secrets",
-   "slot": "7pm",
+   "slot": "8pm",
    "length_s": 25,
    "hook_spoken": "There's a reason movie theater popcorn costs so much.",
    "hook_on_screen": "Why theater popcorn costs SO much",
@@ -392,7 +410,9 @@
     "https://entertainment.howstuffworks.com/movie-distribution2.htm"
    ],
    "fact_check": "2 sources attached",
-   "status": "draft"
+   "status": "draft",
+   "day": "Wed Dec 2",
+   "post_at": "2026-12-02T20:00:00-05:00"
   }
  ]
 }
