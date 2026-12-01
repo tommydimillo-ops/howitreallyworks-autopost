@@ -3,7 +3,12 @@
  "type": "reel",
  "post_at": "2026-11-30T21:30:00-05:00",
  "caption": "Every flush takes the same journey. 🚽➡️🌊\n\nWould you drink recycled water?\n\n#howthingswork #engineering #infrastructure #didyouknow #explained",
- "media": [],
+ "media": [
+  {
+   "file": "media/hrw-003-flush/1.mp4",
+   "kind": "video"
+  }
+ ],
  "status": "queued",
  "voice": "Hartley (ElevenLabs)",
  "build": {
