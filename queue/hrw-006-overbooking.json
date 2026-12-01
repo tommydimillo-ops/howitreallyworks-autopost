@@ -9,7 +9,7 @@
    "kind": "video"
   }
  ],
- "status": "queued",
+ "status": "posting",
  "voice": "Hartley (ElevenLabs)",
  "build": {
   "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/ipLVnDoXEyPiBQ37PaoZ/OkWEni7E15qjuDYReawH/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=8kH-sWFuOuzZt284vECmfLJTUw0=",
@@ -43,5 +43,7 @@
     "weight": 24
    }
   ]
- }
+ },
+ "attempts": 1,
+ "posting_since": "2026-12-01T16:00:00.207740+00:00"
 }
