@@ -1,0 +1,191 @@
+<title>How It Really Works Inbox</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review queue Tommy checks a few times a week
+   IDEA a creator's content queue: each Reel is a ticket you keep or pull before it airs
+   PICTURE a 9:16 phone showing the selected Reel's opening frame in the brand caption style
+   COLOUR brand navy #0E1A2B, white, yellow #FFD23F accent, red for skipped
+   TYPE Archivo 900 display + Inter text
+   LAYOUT laptop: sticky phone preview left, queue list right; phone: title, preview, list */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0a1320);--card:light-dark(#ffffff,#122036);--ink:light-dark(#0E1A2B,#eef2f7);--mute:light-dark(#5a6678,#9aa8bb);--line:light-dark(#dfe3ea,#22334d);--navy:#0E1A2B;--yel:#FFD23F;--red:light-dark(#c62f2f,#ff6b6b);--grn:light-dark(#127a4a,#4fd492)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font:900 clamp(30px,4.4vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--yel)}
+.handle{color:#c7d2e0;margin:6px 0 0}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:900 30px/1 Archivo,sans-serif}
+.stat small{color:#c7d2e0;font-size:13px}
+.main{padding-block:28px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.grid{grid-template-columns:340px minmax(0,1fr)}.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start}}
+.phone{width:min(300px,78vw);aspect-ratio:9/16;margin:0 auto;border-radius:34px;background:#06101c;border:8px solid #1b2a40;position:relative;overflow:hidden;box-shadow:0 2px 0 #00000022}
+.phone svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:8%;right:8%;top:58%;text-align:center;font:900 22px/1.15 Archivo,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:-.01em;paint-order:stroke;-webkit-text-stroke:0}
+.cap mark{background:none;color:var(--yel)}
+.tag{position:absolute;left:12px;top:14px;font:600 12px Inter;color:#fff;background:#ffffff1f;border-radius:20px;padding:3px 10px}
+.secs{position:absolute;right:12px;top:14px;font:600 12px Inter;color:#fff}
+.handle2{position:absolute;left:14px;bottom:16px;color:#fff;font:600 13px Inter}
+.sidenote{text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0}
+.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:18px;font-size:14px}
+.how ol{margin:6px 0 0;padding-left:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{font:600 14px Inter;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;cursor:pointer;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.day{font:700 15px Archivo,sans-serif;margin:22px 0 8px;color:var(--mute)}
+.reel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;cursor:pointer}
+.reel.sel{border-color:var(--yel);box-shadow:0 0 0 2px var(--yel) inset}
+.reel.skip{opacity:.62}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.pill{font:600 12px Inter;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.hiw{background:light-dark(#e6eefb,#1d3354);color:light-dark(#1c3f7a,#a9c6f5)}
+.hs{background:light-dark(#fff3c4,#3d3415);color:light-dark(#6b5200,#ffd23f)}
+.st-keep{background:light-dark(#e2f5ea,#123826);color:var(--grn)}
+.st-skip{background:light-dark(#fbe5e5,#3b1717);color:var(--red)}
+.st-draft{background:light-dark(#eef0f4,#1b2a40);color:var(--mute)}
+.reel h3{font:700 19px/1.25 Archivo,sans-serif;margin:8px 0 4px;letter-spacing:-.01em}
+.reel .pay{margin:0;color:var(--mute);font-size:15px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.beats{margin:8px 0 0;padding-left:20px;font-size:15px}
+.beats li{margin-bottom:6px}
+.beats em{display:block;color:var(--mute);font-style:normal;font-size:13px}
+pre.capt{white-space:pre-wrap;font:14px/1.5 Inter;background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0 0}
+.src{font-size:13px;color:var(--mute);margin:8px 0 0;overflow-wrap:anywhere}
+.src a{color:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.acts button{font:600 14px Inter;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.acts .k[aria-pressed=true]{background:var(--grn);color:#fff;border-color:var(--grn)}
+.acts .s[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.acts button:focus-visible,.filters button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.note{flex:1 1 220px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:44px}
+.saved{font-size:13px;color:var(--mute)}
+.banner{max-width:1240px;margin:0 auto 16px;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.cap{transition:opacity .2s}}
+</style>
+
+<header class="top"><div class="in">
+  <div><h1>Content <span>Inbox</span></h1><p class="handle">@howitreallyworks.daily · batch 1 · How-It-Works + Hidden Secrets</p></div>
+  <div class="stats">
+    <div class="stat"><b id="nTotal">10</b><small>drafts</small></div>
+    <div class="stat"><b id="nKeep">0</b><small>kept</small></div>
+    <div class="stat"><b id="nSkip">0</b><small>skipped</small></div>
+  </div>
+</div></header>
+
+<main class="main">
+  <p class="banner" id="banner">Loading your decisions…</p>
+  <div class="grid">
+    <aside class="side">
+      <div class="phone" id="phone" aria-label="Preview of the selected Reel's opening frame">
+        <svg id="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <span class="tag" id="pTag"></span><span class="secs" id="pSecs"></span>
+        <div class="cap" id="pCap"></div>
+        <span class="handle2">@howitreallyworks.daily</span>
+      </div>
+      <p class="sidenote">Opening frame preview. Final visuals come from the render step.</p>
+      <div class="how"><b>How this inbox works</b>
+        <ol><li>Every draft posts on its slot unless you <b>Skip</b> it.</li>
+        <li><b>Keep</b> just confirms you've seen it.</li>
+        <li>Type a change in the box and Claude rewrites it before rendering.</li></ol>
+      </div>
+    </aside>
+    <section>
+      <div class="filters" role="group" aria-label="Filter">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="how-it-works" aria-pressed="false">How-It-Works</button>
+        <button data-f="hidden-secrets" aria-pressed="false">Hidden Secrets</button>
+        <button data-f="skip" aria-pressed="false">Skipped</button>
+      </div>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+/*DRAFTS*/
+{
+const S={dec:{},sel:DRAFTS[0].id,f:'all',db:null,canWrite:true};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+
+function hl(text){const w=esc(text).split(' ');let i=w.findIndex(x=>/^[A-Z]{3,}[?!.]?$/.test(x));if(i<0)i=w.length-1;w[i]='<mark>'+w[i]+'</mark>';return w.join(' ')}
+
+function scene(r){
+  const s=document.getElementById('scene');
+  const hiw=r.type==='how-it-works';let seed=[...r.id].reduce((a,c)=>a+c.charCodeAt(0),7);
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let g='<defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(hiw?'#163257':'#2b2410')+'"/><stop offset="1" stop-color="#06101c"/></linearGradient></defs><rect width="90" height="160" fill="url(#bgG)"/>';
+  for(let i=0;i<26;i++){const x=rnd()*90,y=rnd()*80,rr=0.4+rnd()*1.4;g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(2)+'" fill="#FFD23F" opacity="'+(0.15+rnd()*0.35).toFixed(2)+'"/>'}
+  if(hiw){g+='<g transform="translate(45 50)" fill="none" stroke="#FFD23F" stroke-width="2.4">';for(let a=0;a<360;a+=45)g+='<rect x="-3" y="-25" width="6" height="7" rx="1.2" fill="#FFD23F" stroke="none" transform="rotate('+a+')"/>';g+='<circle r="17"/><circle r="6" fill="#FFD23F"/></g>'}
+  else{g+='<g transform="translate(45 50)"><circle r="20" fill="none" stroke="#FFD23F" stroke-width="2.6"/><line x1="14" y1="14" x2="26" y2="26" stroke="#FFD23F" stroke-width="4.5" stroke-linecap="round"/><text y="7" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="#fff">?</text></g>'}
+  s.innerHTML=g;
+  document.getElementById('pCap').innerHTML=hl(r.hook_on_screen);
+  document.getElementById('pTag').textContent=r.series;
+  document.getElementById('pSecs').textContent=r.length_s+'s';
+}
+
+function status(id){return (S.dec[id]&&S.dec[id].status)||'draft'}
+function stLabel(st){return st==='keep'?'Kept':st==='skip'?'Skipped, won’t post':'Draft, posts unless skipped'}
+
+function render(){
+  let rows=DRAFTS.filter(r=>S.f==='all'||(S.f==='skip'?status(r.id)==='skip':r.type===S.f));
+  let html='',day='';
+  for(const r of rows){
+    if(r.day!==day){day=r.day;html+='<div class="day">'+esc(day)+'</div>'}
+    const st=status(r.id),note=(S.dec[r.id]&&S.dec[r.id].note)||'';
+    html+='<article class="reel'+(r.id===S.sel?' sel':'')+(st==='skip'?' skip':'')+'" data-id="'+esc(r.id)+'">'+
+      '<div class="row"><b>'+esc(r.slot)+'</b><span class="pill '+(r.type==='how-it-works'?'hiw':'hs')+'">'+(r.type==='how-it-works'?'How-It-Works':'Hidden Secrets')+'</span><span>'+esc(r.series)+' · '+r.length_s+'s</span><span class="pill st-'+st+'">'+stLabel(st)+'</span></div>'+
+      '<h3>“'+esc(r.hook_spoken)+'”</h3><p class="pay">Payoff: '+esc(r.payoff)+'</p>'+
+      '<details><summary>Script, caption and sources</summary><ol class="beats">'+r.script.map(b=>'<li>'+esc(b.line)+'<em>Visual: '+esc(b.visual)+'</em></li>').join('')+'<li>'+esc(r.payoff)+' Follow for more.</li></ol>'+
+      '<pre class="capt">'+esc(r.caption)+'</pre><p class="src">Fact check: '+esc(r.fact_check)+(r.sources.length?' · '+r.sources.filter(u=>/^https:\/\//.test(u)).map(u=>'<a href="'+esc(u)+'">'+esc(new URL(u).hostname.replace('www.',''))+'</a>').join(', '):'')+'</p></details>'+
+      '<div class="acts"><button class="k" data-a="keep" aria-pressed="'+(st==='keep')+'">Keep</button><button class="s" data-a="skip" aria-pressed="'+(st==='skip')+'">Skip</button>'+
+      '<input class="note" id="note-'+esc(r.id)+'" placeholder="Change request (optional)" value="'+esc(note)+'" aria-label="Change request for this Reel"><button data-a="note">Save note</button><span class="saved" id="sv-'+esc(r.id)+'"></span></div></article>';
+  }
+  list.innerHTML=html||'<p>Nothing here yet.</p>';
+  const v=Object.values(S.dec);
+  document.getElementById('nKeep').textContent=v.filter(d=>d.status==='keep').length;
+  document.getElementById('nSkip').textContent=v.filter(d=>d.status==='skip').length;
+  scene(DRAFTS.find(r=>r.id===S.sel));
+}
+
+async function save(id,patch){
+  const sv=document.getElementById('sv-'+id);
+  if(!S.db){if(sv)sv.textContent='Can’t save here. Open the inbox on claude.ai while signed in.';return}
+  const next={...(S.dec[id]||{}),...patch,at:new Date().toISOString()};
+  try{await S.db.doc('decisions/'+id).set(next);if(sv)sv.textContent='Saved'}
+  catch(e){if(sv)sv.textContent=e&&e.code==='not_granted'?'You can view but not change this inbox.':'Didn’t save. Try again.'}
+}
+
+list.addEventListener('click',e=>{
+  const card=e.target.closest('.reel');if(!card)return;const id=card.dataset.id;
+  const a=e.target.closest('button')?.dataset.a;
+  if(a==='keep'||a==='skip'){const cur=status(id);save(id,{status:cur===a?'draft':a})}
+  else if(a==='note'){save(id,{note:document.getElementById('note-'+id).value.trim()})}
+  else if(!e.target.closest('details,input')&&S.sel!==id){S.sel=id;render()}
+});
+document.querySelector('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;S.f=b.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+});
+
+render();
+const banner=document.getElementById('banner');
+const timer=setTimeout(()=>{banner.textContent='Couldn’t load saved decisions. Showing drafts only.'},10000);
+(async()=>{
+  const db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(timer);banner.textContent='Viewing only. Open on claude.ai while signed in to keep or skip Reels.';return}
+  S.db=db;
+  db.collection('decisions').onSnapshot(snap=>{
+    clearTimeout(timer);S.dec={};snap.docs.forEach(d=>{S.dec[d.id]=d.data()});
+    banner.textContent='Drafts are waiting on a narrator voice and render. Skip anything you don’t want posted.';
+    render();
+  },()=>{clearTimeout(timer);banner.textContent='Couldn’t load saved decisions. Showing drafts only.'});
+})();
+}
+</script>

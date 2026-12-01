@@ -3,6 +3,8 @@
 Home of the automated content inbox for Instagram **@howitreallyworks.daily**.
 Same setup as 716 After Dark, kept fully separate (own Meta app "New Ideas Reels Poster", own business portfolio, own repo).
 
+Review inbox (Keep / Skip / change notes): https://claude.ai/artifact/6gN3sQWpMtGQPsmA7vmhaw
+
 ## How it flows
 
 1. **Topics** – `content/master-key.md` is the rulebook (B + C mix: 60% How-It-Works, 40% Hidden Secrets).
