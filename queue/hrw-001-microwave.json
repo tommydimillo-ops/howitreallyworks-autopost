@@ -3,8 +3,13 @@
  "type": "reel",
  "post_at": "2026-12-01T01:30:48+00:00",
  "caption": "Your microwave doesn't heat the air. It shakes your food. 🔥\n\nDid you know about the cold spot?\n\n#howthingswork #science #everydayscience #didyouknow #explained",
- "media": [],
- "status": "posting",
+ "media": [
+  {
+   "file": "media/hrw-001-microwave/1.mp4",
+   "kind": "video"
+  }
+ ],
+ "status": "posted",
  "note": "test post, voice Hartley (ElevenLabs)",
  "build": {
   "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/4VEAvLIy8uXdPLI0rJiP/kSizvBAV0P9q88MHfw9j/content.mp3?Expires=1796097600&KeyName=assets-cdn-key-1&Signature=V1gsTCwcYXc7HyaI7ha_fpr0Wzw=",
@@ -48,5 +53,8 @@
   ]
  },
  "attempts": 1,
- "posting_since": "2026-12-01T01:31:04.926013+00:00"
+ "ig_media_id": "18170734549470450",
+ "permalink": "https://www.instagram.com/reel/DgYzlhVBNmg/",
+ "posted_at": "2026-12-01T01:32:21.605304+00:00",
+ "error": ""
 }
