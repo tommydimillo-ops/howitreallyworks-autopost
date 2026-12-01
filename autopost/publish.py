@@ -240,7 +240,53 @@ def make_container(uid, tok, m, kind, caption=None, carousel_item=False):
     return c["id"]
 
 
+def build_video(item):
+    """Stitch a Reel from frames + a voiceover URL (item["build"]), on the runner.
+
+    build = {"audio_url": "...", "segments": [{"frame": "media/<id>/f01.png", "weight": 70}, ...]}
+    Each frame is shown for a share of the voiceover length proportional to its
+    weight (spoken characters), with a slow vertical drift. Writes media/<id>/1.mp4.
+    """
+    b = item["build"]
+    work = QUEUE_DIR / "media" / item["id"]
+    audio = work / "vo.mp3"
+    r = requests.get(b["audio_url"], timeout=120)
+    if not r.ok or len(r.content) < 1000:
+        raise IGError(f"voiceover download failed: {r.status_code}")
+    audio.write_bytes(r.content)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                "-of", "csv=p=0", str(audio)], capture_output=True, text=True,
+                               check=True).stdout.strip())
+    segs = b["segments"]
+    total = sum(s["weight"] for s in segs)
+    parts = []
+    for i, s in enumerate(segs):
+        d = dur * s["weight"] / total + (1.0 if i == len(segs) - 1 else 0)
+        out = work / f"seg{i:02d}.mp4"
+        vf = (f"scale=1134:2016,crop=1080:1920:(in_w-out_w)/2:(in_h-out_h)*t/{d:.3f},"
+              "format=yuv420p")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30",
+                        "-t", f"{d:.3f}", "-i", str(QUEUE_DIR / s["frame"]), "-vf", vf,
+                        "-c:v", "libx264", "-preset", "veryfast", "-r", "30", str(out)], check=True)
+        parts.append(out)
+    lst = work / "parts.txt"
+    lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
+    silent = work / "silent.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-c", "copy", str(silent)], check=True)
+    final = work / "1.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(audio),
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
+                    "-movflags", "+faststart", str(final)], check=True)
+    for p in parts + [lst, silent]:
+        p.unlink(missing_ok=True)
+    item["media"] = [{"file": str(final.relative_to(QUEUE_DIR)), "kind": "video"}]
+    log(f"  built {final.name}: {dur:.1f}s voiceover, {len(segs)} frames")
+
+
 def publish_item(item, uid, tok):
+    if item.get("build") and not item.get("media"):
+        build_video(item)
     t, media, cap = item["type"], item["media"], item.get("caption", "")
     if not media:
         raise IGError("no media")
