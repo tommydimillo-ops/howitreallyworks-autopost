@@ -3,7 +3,12 @@
  "type": "reel",
  "post_at": "2026-11-30T21:50:00-05:00",
  "caption": "You came in for milk. You left with $40 of stuff. 🥛🛒\n\nGuilty?\n\n#retail #psychology #grocery #hiddenreasons #didyouknow",
- "media": [],
+ "media": [
+  {
+   "file": "media/hrw-004-milk-in-back/1.mp4",
+   "kind": "video"
+  }
+ ],
  "status": "queued",
  "voice": "Hartley (ElevenLabs)",
  "build": {
