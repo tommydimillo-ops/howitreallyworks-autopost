@@ -1,0 +1,63 @@
+name: Instagram autopost (@howitreallyworks.daily)
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # every 10 min (GitHub may delay a few minutes)
+    - cron: "17 8 * * 0"        # Sunday maintenance: squash the queue branch
+  push:
+    branches: [main]
+    paths: ["autopost/tick.txt"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = post due items, check = just test the Instagram login"
+        default: check
+        type: choice
+        options: [check, run]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the queue branch
+        run: |
+          git config --global user.name "How It Really Works autopost"
+          git config --global user.email "autopost@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin autopost >/dev/null; then
+            git clone -q --depth 50 --branch autopost \
+              "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" q
+          else
+            mkdir q && cd q && git init -q -b autopost
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+            mkdir -p queue media state && touch queue/.keep media/.keep state/.keep
+            git add -A && git commit -q -m "autopost: start queue" && git push -q origin autopost
+          fi
+
+      - name: Publish
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          QUEUE_DIR: q
+        run: |
+          pip install -q requests
+          python3 autopost/publish.py "${{ github.event.inputs.mode || 'run' }}"
+
+      - name: Squash queue history (Sundays)
+        if: github.event.schedule == '17 8 * * 0'
+        run: |
+          cd q
+          git checkout -q --orphan fresh
+          git add -A && git commit -q -m "autopost: squashed $(date -u +%F)"
+          git push -q -f origin fresh:autopost
