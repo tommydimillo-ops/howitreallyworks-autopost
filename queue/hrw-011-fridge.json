@@ -37,5 +37,11 @@
     "weight": 112
    }
   ]
- }
+ },
+ "media": [
+  {
+   "file": "media/hrw-011-fridge/1.mp4",
+   "kind": "video"
+  }
+ ]
 }
