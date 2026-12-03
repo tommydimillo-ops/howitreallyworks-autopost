@@ -3,7 +3,7 @@
  "type": "reel",
  "post_at": "2026-12-03T21:48:00+00:00",
  "caption": "Your fridge is basically a heat mover. 🧊➡️🔥\n\nDid you know the back is warm on purpose?\n\n#howthingswork #science #everydayscience #didyouknow #explained",
- "status": "posting",
+ "status": "posted",
  "voice": "Hartley (ElevenLabs)",
  "build": {
   "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/hVvaurxqy7V1lFdcQIIU/Pe3OgzS0CEjp3j9fSomk/content.mp3?Expires=1796342400&KeyName=assets-cdn-key-1&Signature=dCfAytOYukuDHoQev9fb6jqburw=",
@@ -45,5 +45,8 @@
   }
  ],
  "attempts": 1,
- "posting_since": "2026-12-03T21:48:00.135910+00:00"
+ "ig_media_id": "18062203385569336",
+ "permalink": "https://www.instagram.com/reel/DggIXKoARoL/",
+ "posted_at": "2026-12-03T21:48:36.177350+00:00",
+ "error": ""
 }
