@@ -1,0 +1,41 @@
+{
+ "id": "hrw-011-fridge",
+ "type": "reel",
+ "post_at": "2026-12-03T21:48:00+00:00",
+ "caption": "Your fridge is basically a heat mover. 🧊➡️🔥\n\nDid you know the back is warm on purpose?\n\n#howthingswork #science #everydayscience #didyouknow #explained",
+ "status": "queued",
+ "voice": "Hartley (ElevenLabs)",
+ "build": {
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/f61dbe2633554062a6393ff54c0bf56a/content_generation/hVvaurxqy7V1lFdcQIIU/Pe3OgzS0CEjp3j9fSomk/content.mp3?Expires=1796342400&KeyName=assets-cdn-key-1&Signature=dCfAytOYukuDHoQev9fb6jqburw=",
+  "segments": [
+   {
+    "frame": "media/hrw-011-fridge/f01.png",
+    "weight": 374
+   },
+   {
+    "frame": "media/hrw-011-fridge/f02.png",
+    "weight": 322
+   },
+   {
+    "frame": "media/hrw-011-fridge/f03.png",
+    "weight": 502
+   },
+   {
+    "frame": "media/hrw-011-fridge/f04.png",
+    "weight": 384
+   },
+   {
+    "frame": "media/hrw-011-fridge/f05.png",
+    "weight": 374
+   },
+   {
+    "frame": "media/hrw-011-fridge/f06.png",
+    "weight": 362
+   },
+   {
+    "frame": "media/hrw-011-fridge/f07.png",
+    "weight": 112
+   }
+  ]
+ }
+}
