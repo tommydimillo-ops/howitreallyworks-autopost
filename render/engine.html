@@ -118,6 +118,71 @@ const R={
  spoken:["There's a reason movie theater popcorn costs so much.","You'd think theaters make their money on tickets. Mostly, they don't.","A big chunk of every ticket goes to the movie studio, especially on opening weekend.","But the theater keeps almost all of the snack money.","And popcorn costs very little to make. That markup is what keeps the lights on.","Your popcorn is basically paying for the movie.","Follow for more."]}
 };
 window.R=R;
+/* Drawings for batch 2: fridge, gas pump, touchscreen, brain, pin-tumbler lock */
+Object.assign(D,{
+fridge(st){
+  let s=`<rect x="300" y="140" width="480" height="820" rx="40" fill="${L}"/><rect x="300" y="440" width="480" height="12" fill="#b8c4d4"/>
+  <rect x="720" y="220" width="22" height="160" rx="10" fill="#9fb0c6"/><rect x="720" y="500" width="22" height="200" rx="10" fill="#9fb0c6"/>`;
+  const pipe=c=>`<path d="M340 920 V200 H740 V920" fill="none" stroke="${c}" stroke-width="18" stroke-linejoin="round" opacity=".95"/>`;
+  if(st==='closed')s+=T(540,330,120,'❄',COLD)+T(540,700,64,'COLD?',N);
+  if(st==='fluid')s+=pipe(COLD)+[0,1,2,3,4,5].map(i=>`<circle cx="340" cy="${260+i*110}" r="16" fill="${W}"/>`).join('')+T(560,620,46,'REFRIGERANT',N);
+  if(st==='absorb')s+=pipe(COLD)+[0,1,2].map(i=>arrow(540,300+i*180,380,300+i*180,HOT,14)).join('')+T(560,620,52,'HEAT IN',HOT);
+  if(st==='compress')s=`<rect x="300" y="140" width="480" height="820" rx="40" fill="${P}" stroke="${P2}" stroke-width="10"/><g transform="translate(540 760)"><rect x="-150" y="-110" width="300" height="220" rx="40" fill="#7d8da3"/>${T(0,16,38,'COMPRESSOR',N)}</g>`+arrow(540,620,540,400,HOT,16)+T(540,330,60,'SQUEEZE',Y);
+  if(st==='dump'||st==='back'){s=`<rect x="380" y="140" width="320" height="820" rx="30" fill="${P}" stroke="${P2}" stroke-width="10"/>`;
+    for(let i=0;i<9;i++)s+=`<path d="M420 ${200+i*80} H660" stroke="${HOT}" stroke-width="16" stroke-linecap="round"/>`;
+    s+=[0,1,2].map(i=>`<path d="M${780+i*80} 760 q30 -60 0 -120 q-30 -60 0 -120" fill="none" stroke="${HOT}" stroke-width="12" stroke-linecap="round" opacity=".8"/>`).join('');
+    if(st==='back')s+=T(540,1040,56,'THE BACK',Y);}
+  return s},
+pump(st){
+  const sign=(x,y,sc,big)=>`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-300" y="-170" width="600" height="340" rx="26" fill="#111" stroke="${L}" stroke-width="10"/>${T(-40,70,170,'$3.99',Y)}<text x="215" y="-10" ${F} font-size="${big?110:80}" fill="${big?HOT:Y}" text-anchor="middle">9</text><line x1="170" y1="15" x2="260" y2="15" stroke="${big?HOT:Y}" stroke-width="10"/><text x="215" y="110" ${F} font-size="${big?110:80}" fill="${big?HOT:Y}" text-anchor="middle">10</text></g>`;
+  if(st==='sign')return sign(540,520,1.2,true);
+  if(st==='old')return `<g transform="translate(540 560)"><rect x="-150" y="-300" width="300" height="560" rx="40" fill="${RED}"/><circle cx="0" cy="-330" r="90" fill="${L}"/>${T(0,-305,60,'GAS',RED)}<rect x="-100" y="-180" width="200" height="140" rx="14" fill="${L}"/>${T(0,-85,80,'10¢',N)}<path d="M150 0 h80 v200" fill="none" stroke="#333" stroke-width="20"/></g>`+T(540,980,80,'1930s',Y);
+  if(st==='tax')return T(540,420,200,'10¢',L)+T(540,600,110,'+ 1¢',HOT)+T(540,820,150,'= +10%',Y);
+  if(st==='fraction')return T(540,420,200,'10¢',L)+T(540,640,120,'+ 9/10¢',Y)+T(540,860,60,'INSTEAD OF A FULL PENNY',L);
+  if(st==='brain')return sign(540,380,.9,false)+arrow(540,600,540,720)+T(540,880,170,'$3.99',G);
+  return ''},
+screen(st){
+  let s=`<rect x="320" y="120" width="440" height="860" rx="70" fill="#111" stroke="${L}" stroke-width="12"/><rect x="350" y="170" width="380" height="760" rx="40" fill="${P}"/>`;
+  if(st!=='plain'&&st!=='glove'){for(let i=0;i<8;i++)s+=`<line x1="${370+i*50}" y1="190" x2="${370+i*50}" y2="910" stroke="${COLD}" stroke-width="4" opacity=".7"/>`;for(let j=0;j<14;j++)s+=`<line x1="370" y1="${210+j*50}" x2="710" y2="${210+j*50}" stroke="${COLD}" stroke-width="4" opacity=".7"/>`}
+  if(st==='field')s+=`<rect x="350" y="170" width="380" height="760" rx="40" fill="${Y}" opacity=".12"/>`+[0,1,2].map(i=>T(420+i*120,560,70,'⚡',Y)).join('');
+  const finger=`<g transform="translate(620 640)"><path d="M-60 0 q0 -90 60 -90 q60 0 60 90 v420 h-120z" fill="#e0b48c"/><ellipse cx="0" cy="-40" rx="38" ry="44" fill="#f2cfae"/></g>`;
+  if(st==='touch'||st==='found')s+=finger+[1,2,3].map(r=>`<circle cx="620" cy="560" r="${r*36}" fill="none" stroke="${Y}" stroke-width="6" opacity="${1-r*.25}"/>`).join('');
+  if(st==='found')s+=`<line x1="620" y1="190" x2="620" y2="910" stroke="${Y}" stroke-width="10"/><line x1="370" y1="560" x2="710" y2="560" stroke="${Y}" stroke-width="10"/>`;
+  if(st==='plain')s+=T(540,560,140,'?',Y);
+  if(st==='glove')s+=`<g transform="translate(620 660)"><path d="M-80 0 q0 -110 80 -110 q80 0 80 110 v400 h-160z" fill="#4a3a6a"/></g>`+`<g transform="translate(860 300)"><circle r="80" fill="${RED}"/><path d="M-40 -40 L40 40 M40 -40 L-40 40" stroke="${W}" stroke-width="18" stroke-linecap="round"/></g>`;
+  return s},
+brain(st){
+  seed=11;let s=`<g transform="translate(540 540)"><path d="M-300 40 C-330 -180 -150 -300 0 -280 C150 -300 330 -180 300 40 C320 180 180 260 60 240 L40 330 H-40 L-60 240 C-180 260 -320 180 -300 40z" fill="#f2a7b8" stroke="#d07a90" stroke-width="12"/>
+  <path d="M0 -270 V230 M-200 -150 q60 60 0 120 q-60 60 0 120 M200 -150 q-60 60 0 120 q60 60 0 120 M-120 -220 q40 40 0 80 M120 -220 q-40 40 0 80" fill="none" stroke="#d07a90" stroke-width="10"/></g>`;
+  if(st==='ten')s+=`<path d="M540 540 L540 260 A280 280 0 0 1 704.6 313.5z" fill="${Y}" opacity=".9"/>`+T(540,980,90,'10%?',Y);
+  if(st==='all')for(let i=0;i<40;i++){const a=rnd()*Math.PI*2,r=rnd()*240;s+=`<circle cx="${(540+Math.cos(a)*r*1.1).toFixed(0)}" cy="${(530+Math.sin(a)*r*.9).toFixed(0)}" r="${(10+rnd()*24).toFixed(0)}" fill="${Y}" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`}
+  if(st==='energy')s+=T(270,990,80,'2% WEIGHT',L)+T(810,990,80,'20% ENERGY',Y);
+  if(st==='damage')s+=[[400,400,'MOVE'],[680,400,'SEE'],[420,680,'TALK'],[680,660,'FEEL']].map(([x,y,t])=>`<g transform="translate(${x} ${y})"><circle r="70" fill="${N}" opacity=".85"/>${T(0,16,40,t,Y)}</g>`).join('');
+  return s},
+lock(st,k){
+  let s=`<rect x="140" y="260" width="800" height="560" rx="30" fill="#c9a24a"/><rect x="180" y="560" width="720" height="220" rx="20" fill="#e0c06a"/><line x1="180" y1="560" x2="900" y2="560" stroke="${RED}" stroke-width="8" stroke-dasharray="20 12"/>`;
+  const xs=[270,410,550,690,830],cut=[60,120,40,100,80];
+  const wrong=[110,40,90,30,120];
+  xs.forEach((x,i)=>{let lift=0;if(st==='key')lift=k?cut[i]:cut[i]*.6;if(st==='wrong')lift=wrong[i];
+    const shear=560,keyPin=90;const top=shear+ (st==='key'&&k?0:(st==='empty'?40:0));
+    const kpTop=(st==='empty')?shear+50:(st==='key'&&k)?shear:shear+40-lift*.5;
+    s+=`<path d="M${x} 300 v${kpTop-130-300}" stroke="#555" stroke-width="10" stroke-dasharray="14 8"/>`;
+    s+=`<rect x="${x-26}" y="${kpTop-130}" width="52" height="130" rx="10" fill="${COLD}"/>`;
+    s+=`<rect x="${x-26}" y="${kpTop}" width="52" height="${keyPin+cut[i]/2}" rx="10" fill="${Y}"/>`;
+  });
+  if(st==='key'||st==='wrong'){let p=`M120 870`;xs.forEach((x,i)=>{p+=` L${x-50} 870 L${x} ${870-(st==='wrong'?wrong[i]:cut[i])} L${x+50} 870`});p+=' L960 870 V940 H120z';s+=`<path d="${p}" fill="#b8c4d4"/>`}
+  if(st==='key'&&k)s+=T(540,1030,64,'↻ TURNS',G);
+  if(st==='wrong')s+=T(540,1040,60,'STUCK',RED);
+  if(st==='empty'&&k===2)s+=T(540,1040,56,'BLOCKED',RED);
+  return s}
+});
+
+R["hrw-011-fridge"]={"tag": "Inside the Machine", "hs": 0, "seg": [["fridge", ["closed"], "Your fridge doesn't make <b>cold</b>"], ["fridge", ["fluid"], "It's full of <b>refrigerant</b>"], ["fridge", ["absorb"], "It soaks up the <b>heat</b>"], ["fridge", ["compress"], "A compressor <b>squeezes</b> it"], ["fridge", ["dump"], "Heat goes into your <b>kitchen</b>"], ["fridge", ["back"], "Why the back feels <b>warm</b>"], ["logo", [], "Follow for <b>more</b>"]], "spoken": ["Your fridge doesn't actually make cold. It moves heat out.", "Inside the walls is a special fluid called refrigerant.", "When it evaporates, it soaks up heat from inside the fridge, a bit like sweat cooling your skin.", "A compressor squeezes that warm gas and pumps it to coils on the outside.", "There, the heat escapes into your kitchen, and the cycle starts again.", "That's why the back of your fridge always feels warm.", "Follow for more."]};
+R["hrw-012-gas-nine-tenths"]={"tag": "The Real Reason", "hs": 1, "seg": [["pump", ["sign"], "Why gas ends in <b>9/10</b> of a cent"], ["pump", ["old"], "It started in the <b>1930s</b>"], ["pump", ["tax"], "A full penny = <b>10%</b> jump"], ["pump", ["fraction"], "So they added a <b>fraction</b>"], ["pump", ["sign"], "By the 1950s it <b>stuck</b>"], ["pump", ["brain"], "Your brain <b>rounds down</b>"], ["logo", [], "Follow for <b>more</b>"]], "spoken": ["Ever notice gas prices always end in nine tenths of a cent? There's a reason.", "It started back in the 1930s, when gas cost around ten cents a gallon.", "Gas taxes came in fractions of a cent, and rounding up a full penny would have been a ten percent jump.", "So stations tacked on just a fraction instead.", "By the 1950s, nine tenths became the standard. And it stuck.", "Because your brain reads three ninety-nine and nine tenths as three ninety-nine, not four dollars.", "Follow for more."]};
+R["hrw-013-touchscreen"]={"tag": "Science of Daily Life", "hs": 0, "seg": [["screen", ["plain"], "How your screen <b>feels</b> you"], ["screen", ["grid"], "An invisible <b>grid</b>"], ["screen", ["field"], "A tiny electric <b>field</b>"], ["screen", ["touch"], "Your finger <b>disturbs</b> it"], ["screen", ["found"], "The phone finds the <b>spot</b>"], ["screen", ["glove"], "Why gloves <b>don't work</b>"], ["logo", [], "Follow for <b>more</b>"]], "spoken": ["How does your phone know exactly where you touched it?", "Under the glass is an invisible grid of tiny conductive lines.", "That grid holds a small electric field across the whole screen.", "Your finger conducts electricity, so touching the glass disturbs the field right at that spot.", "The phone scans the grid many times a second and finds where the change happened.", "That's why most gloves don't work on your screen.", "Follow for more."]};
+R["hrw-014-brain-myth"]={"tag": "Myths Busted", "hs": 1, "seg": [["brain", ["ten"], "The 10% brain <b>myth</b>"], ["brain", ["all"], "Scans light up <b>everywhere</b>"], ["brain", ["energy"], "2% of your weight, 20% of your <b>energy</b>"], ["brain", ["damage"], "Every part has a <b>job</b>"], ["brain", ["all"], "No hidden 90% to <b>unlock</b>"], ["logo", [], "Follow for <b>more</b>"]], "spoken": ["You've heard we only use ten percent of our brain. It's a myth.", "Brain scans show activity all over the brain, even while you sleep.", "Your brain is about two percent of your body weight, but it uses around twenty percent of your energy.", "And damage almost any part of it, and something stops working.", "So there's no hidden ninety percent waiting to be unlocked.", "Follow for more."]};
+R["hrw-015-lock"]={"tag": "Inside the Machine", "hs": 0, "seg": [["lock", ["empty", 0], "What happens <b>inside</b> a lock"], ["lock", ["empty", 1], "Tiny pins in <b>pairs</b>"], ["lock", ["empty", 2], "They <b>block</b> the cylinder"], ["lock", ["key", 0], "The key <b>lifts</b> each pair"], ["lock", ["key", 1], "The gaps <b>line up</b>"], ["lock", ["wrong", 0], "Wrong key? <b>Locked</b>"], ["logo", [], "Follow for <b>more</b>"]], "spoken": ["This is what's happening inside a lock when you turn the key.", "Inside are small spring-loaded pins, stacked in pairs.", "With no key in, those pins block the cylinder from turning.", "Your key's bumps push each pair up to just the right height.", "When every gap lines up with the edge of the cylinder, it's free to turn.", "Wrong key, wrong heights. It stays locked.", "Follow for more."]};
+
 function show(id,i){const r=R[id],[fn,args,cap]=r.seg[i];const st=document.getElementById('stage');st.className=r.hs?'hs':'';
  const body=fn==='logo'?logo():(fn==='pie'?'':'')+D[fn](...args);
  st.innerHTML=(fn!=='logo'?`<div class="tag">${r.tag}</div>`:'')+`<svg class="sc" viewBox="0 0 1080 1080">${arrowDef(Y)}${arrowDef(W)}${body}</svg><div class="cap">${cap}</div><div class="hd">@howitreallyworks.daily</div>`}

@@ -1,0 +1,130 @@
+{
+ "batch": "batch-02",
+ "created": "2026-12-03",
+ "voice": "Hartley - Curious British Explainer (ElevenLabs, mwQAr9Sf3hyS0e4rIpYV)",
+ "reels": [
+  {
+   "id": "hrw-011-fridge", "type": "how-it-works", "series": "Inside the Machine", "tag": "Inside the Machine",
+   "post_at": "2026-12-03T17:15:00-05:00",
+   "seg": [
+    ["fridge", ["closed"], "Your fridge doesn't make <b>cold</b>"],
+    ["fridge", ["fluid"], "It's full of <b>refrigerant</b>"],
+    ["fridge", ["absorb"], "It soaks up the <b>heat</b>"],
+    ["fridge", ["compress"], "A compressor <b>squeezes</b> it"],
+    ["fridge", ["dump"], "Heat goes into your <b>kitchen</b>"],
+    ["fridge", ["back"], "Why the back feels <b>warm</b>"],
+    ["logo", [], "Follow for <b>more</b>"]
+   ],
+   "spoken": [
+    "Your fridge doesn't actually make cold. It moves heat out.",
+    "Inside the walls is a special fluid called refrigerant.",
+    "When it evaporates, it soaks up heat from inside the fridge, a bit like sweat cooling your skin.",
+    "A compressor squeezes that warm gas and pumps it to coils on the outside.",
+    "There, the heat escapes into your kitchen, and the cycle starts again.",
+    "That's why the back of your fridge always feels warm.",
+    "Follow for more."
+   ],
+   "caption": "Your fridge is basically a heat mover. 🧊➡️🔥\n\nDid you know the back is warm on purpose?\n\n#howthingswork #science #everydayscience #didyouknow #explained",
+   "sources": ["https://www.energy.gov/energysaver/refrigerators"],
+   "fact_check": "standard refrigeration cycle (vapor compression)"
+  },
+  {
+   "id": "hrw-012-gas-nine-tenths", "type": "hidden-secrets", "series": "The Real Reason", "tag": "The Real Reason", "hs": 1,
+   "post_at": "2026-12-03T17:45:00-05:00",
+   "seg": [
+    ["pump", ["sign"], "Why gas ends in <b>9/10</b> of a cent"],
+    ["pump", ["old"], "It started in the <b>1930s</b>"],
+    ["pump", ["tax"], "A full penny = <b>10%</b> jump"],
+    ["pump", ["fraction"], "So they added a <b>fraction</b>"],
+    ["pump", ["sign"], "By the 1950s it <b>stuck</b>"],
+    ["pump", ["brain"], "Your brain <b>rounds down</b>"],
+    ["logo", [], "Follow for <b>more</b>"]
+   ],
+   "spoken": [
+    "Ever notice gas prices always end in nine tenths of a cent? There's a reason.",
+    "It started back in the 1930s, when gas cost around ten cents a gallon.",
+    "Gas taxes came in fractions of a cent, and rounding up a full penny would have been a ten percent jump.",
+    "So stations tacked on just a fraction instead.",
+    "By the 1950s, nine tenths became the standard. And it stuck.",
+    "Because your brain reads three ninety-nine and nine tenths as three ninety-nine, not four dollars.",
+    "Follow for more."
+   ],
+   "caption": "That tiny 9/10 has been there since the 1930s. ⛽\n\nDid you ever notice it?\n\n#gasprices #hiddenreasons #didyouknow #moneyfacts #psychology",
+   "sources": ["https://www.convenience.org/topics/fuels-and-energy/why-gas-is-priced-using-fractions-of-a-penny", "https://auto.howstuffworks.com/fuel-efficiency/fuel-consumption/why-is-9-10-added-to-gas-prices.htm", "https://www.mentalfloss.com/article/643539/reason-gas-stations-charge-910-cent"],
+   "fact_check": "3 sources attached"
+  },
+  {
+   "id": "hrw-013-touchscreen", "type": "how-it-works", "series": "Science of Daily Life", "tag": "Science of Daily Life",
+   "post_at": "2026-12-03T18:15:00-05:00",
+   "seg": [
+    ["screen", ["plain"], "How your screen <b>feels</b> you"],
+    ["screen", ["grid"], "An invisible <b>grid</b>"],
+    ["screen", ["field"], "A tiny electric <b>field</b>"],
+    ["screen", ["touch"], "Your finger <b>disturbs</b> it"],
+    ["screen", ["found"], "The phone finds the <b>spot</b>"],
+    ["screen", ["glove"], "Why gloves <b>don't work</b>"],
+    ["logo", [], "Follow for <b>more</b>"]
+   ],
+   "spoken": [
+    "How does your phone know exactly where you touched it?",
+    "Under the glass is an invisible grid of tiny conductive lines.",
+    "That grid holds a small electric field across the whole screen.",
+    "Your finger conducts electricity, so touching the glass disturbs the field right at that spot.",
+    "The phone scans the grid many times a second and finds where the change happened.",
+    "That's why most gloves don't work on your screen.",
+    "Follow for more."
+   ],
+   "caption": "Your screen isn't feeling pressure. It's feeling YOU. 📱⚡\n\nDid you know this?\n\n#howthingswork #technology #science #smartphone #explained",
+   "sources": ["https://electronics.howstuffworks.com/iphone2.htm"],
+   "fact_check": "standard capacitive touchscreen principle"
+  },
+  {
+   "id": "hrw-014-brain-myth", "type": "hidden-secrets", "series": "Myths Busted", "tag": "Myths Busted", "hs": 1,
+   "post_at": "2026-12-03T18:45:00-05:00",
+   "seg": [
+    ["brain", ["ten"], "The 10% brain <b>myth</b>"],
+    ["brain", ["all"], "Scans light up <b>everywhere</b>"],
+    ["brain", ["energy"], "2% of your weight, 20% of your <b>energy</b>"],
+    ["brain", ["damage"], "Every part has a <b>job</b>"],
+    ["brain", ["all"], "No hidden 90% to <b>unlock</b>"],
+    ["logo", [], "Follow for <b>more</b>"]
+   ],
+   "spoken": [
+    "You've heard we only use ten percent of our brain. It's a myth.",
+    "Brain scans show activity all over the brain, even while you sleep.",
+    "Your brain is about two percent of your body weight, but it uses around twenty percent of your energy.",
+    "And damage almost any part of it, and something stops working.",
+    "So there's no hidden ninety percent waiting to be unlocked.",
+    "Follow for more."
+   ],
+   "caption": "Sorry, no Lucy-style powers. 🧠\n\nWhat myth should we bust next?\n\n#mythbusting #brain #science #didyouknow #funfacts",
+   "sources": ["https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/", "https://www.psychologicalscience.org/teaching/myth-we-only-use-10-of-our-brains.html"],
+   "fact_check": "2 sources attached"
+  },
+  {
+   "id": "hrw-015-lock", "type": "how-it-works", "series": "Inside the Machine", "tag": "Inside the Machine",
+   "post_at": "2026-12-03T19:15:00-05:00",
+   "seg": [
+    ["lock", ["empty", 0], "What happens <b>inside</b> a lock"],
+    ["lock", ["empty", 1], "Tiny pins in <b>pairs</b>"],
+    ["lock", ["empty", 2], "They <b>block</b> the cylinder"],
+    ["lock", ["key", 0], "The key <b>lifts</b> each pair"],
+    ["lock", ["key", 1], "The gaps <b>line up</b>"],
+    ["lock", ["wrong", 0], "Wrong key? <b>Locked</b>"],
+    ["logo", [], "Follow for <b>more</b>"]
+   ],
+   "spoken": [
+    "This is what's happening inside a lock when you turn the key.",
+    "Inside are small spring-loaded pins, stacked in pairs.",
+    "With no key in, those pins block the cylinder from turning.",
+    "Your key's bumps push each pair up to just the right height.",
+    "When every gap lines up with the edge of the cylinder, it's free to turn.",
+    "Wrong key, wrong heights. It stays locked.",
+    "Follow for more."
+   ],
+   "caption": "A few tiny pins are all that keep your door shut. 🔑\n\nWhat should we explain next?\n\n#howthingswork #engineering #design #everydayobjects #explained",
+   "sources": ["https://home.howstuffworks.com/home-improvement/household-safety/security/lock1.htm"],
+   "fact_check": "standard pin-tumbler lock principle"
+  }
+ ]
+}
