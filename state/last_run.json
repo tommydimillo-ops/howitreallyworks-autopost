@@ -1,14 +1,8 @@
 {
- "at": "2026-12-04T02:43:32.786723+00:00",
- "posted": 1,
+ "at": "2026-12-04T08:13:52.124188+00:00",
+ "posted": 0,
  "failed": 0,
  "log": [
-  "[21:13:32] Logged in as @howitreallyworks.daily (17841456348257356), token from stored",
-  "[21:43:34] Pre-building hrw-011-fridge",
-  "[21:43:34]   installing ffmpeg",
-  "[21:44:01]   built 1.mp4: 24.3s voiceover, 7 frames",
-  "[21:44:03] Next post 2026-12-03T21:48:00+00:00",
-  "[21:48:01] Posting hrw-011-fridge (reel)",
-  "[21:48:36]   posted https://www.instagram.com/reel/DggIXKoARoL/"
+  "[02:43:51] Logged in as @howitreallyworks.daily (17841456348257356), token from stored"
  ]
 }
