@@ -156,7 +156,7 @@ brain(st){
   <path d="M0 -270 V230 M-200 -150 q60 60 0 120 q-60 60 0 120 M200 -150 q-60 60 0 120 q60 60 0 120 M-120 -220 q40 40 0 80 M120 -220 q-40 40 0 80" fill="none" stroke="#d07a90" stroke-width="10"/></g>`;
   if(st==='ten')s+=`<path d="M540 540 L540 260 A280 280 0 0 1 704.6 313.5z" fill="${Y}" opacity=".9"/>`+T(540,980,90,'10%?',Y);
   if(st==='all')for(let i=0;i<40;i++){const a=rnd()*Math.PI*2,r=rnd()*240;s+=`<circle cx="${(540+Math.cos(a)*r*1.1).toFixed(0)}" cy="${(530+Math.sin(a)*r*.9).toFixed(0)}" r="${(10+rnd()*24).toFixed(0)}" fill="${Y}" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`}
-  if(st==='energy')s+=T(270,990,80,'2% WEIGHT',L)+T(810,990,80,'20% ENERGY',Y);
+  if(st==='energy')s+=T(290,990,64,'2% WEIGHT',L)+T(790,990,64,'20% ENERGY',Y);
   if(st==='damage')s+=[[400,400,'MOVE'],[680,400,'SEE'],[420,680,'TALK'],[680,660,'FEEL']].map(([x,y,t])=>`<g transform="translate(${x} ${y})"><circle r="70" fill="${N}" opacity=".85"/>${T(0,16,40,t,Y)}</g>`).join('');
   return s},
 lock(st,k){
