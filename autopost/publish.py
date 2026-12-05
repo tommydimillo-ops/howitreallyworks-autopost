@@ -241,6 +241,48 @@ def make_container(uid, tok, m, kind, caption=None, carousel_item=False):
     return c["id"]
 
 
+_KOKORO = {}
+
+
+def make_voiceover(b, audio):
+    """Free voiceover with Kokoro-82M (Apache 2.0, OK for commercial use), made on the runner.
+
+    b["tts"] = {"engine": "kokoro", "voice": "am_fenrir", "lang": "a", "speed": 0.95,
+                "lines": ["one spoken line per segment", ...]}
+    Each line is spoken separately, so every frame's weight is set to that line's real length.
+    """
+    t = b["tts"]
+    try:
+        from kokoro import KPipeline  # noqa: F401
+    except ImportError:
+        log("  installing Kokoro voice model (first time only)")
+        subprocess.run("sudo apt-get install -y -qq espeak-ng >/dev/null; "
+                       "pip install -q torch --index-url https://download.pytorch.org/whl/cpu && "
+                       "pip install -q 'kokoro>=0.9.4' soundfile",
+                       shell=True, check=True, capture_output=True)
+    from kokoro import KPipeline
+    import numpy as np
+    import soundfile as sf
+    lang = t.get("lang", "a")
+    pipe = _KOKORO.get(lang) or _KOKORO.setdefault(lang, KPipeline(lang_code=lang))
+    sr, gap = 24000, np.zeros(int(24000 * 0.35), dtype=np.float32)
+    lines, segs, chunks = t["lines"], b["segments"], []
+    if len(lines) != len(segs):
+        raise IGError("tts lines and segments differ in count")
+    for line, seg in zip(lines, segs):
+        a = np.concatenate([np.asarray(x, dtype=np.float32)
+                            for _, _, x in pipe(line, voice=t.get("voice", "am_fenrir"),
+                                                speed=t.get("speed", 0.95))])
+        chunks += [a, gap]
+        seg["weight"] = round((len(a) + len(gap)) / sr * 100)
+    wav = audio.with_suffix(".wav")
+    sf.write(str(wav), np.concatenate(chunks), sr)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-ar", "44100", "-b:a", "160k",
+                    str(audio)], check=True)
+    wav.unlink(missing_ok=True)
+    log(f"  voiceover: Kokoro {t.get('voice')} ({len(lines)} lines)")
+
+
 def build_video(item):
     """Stitch a Reel from frames + a voiceover URL (item["build"]), on the runner.
 
@@ -255,10 +297,13 @@ def build_video(item):
                        shell=True, check=True, capture_output=True)
     work = QUEUE_DIR / "media" / item["id"]
     audio = work / "vo.mp3"
-    r = requests.get(b["audio_url"], timeout=120)
-    if not r.ok or len(r.content) < 1000:
-        raise IGError(f"voiceover download failed: {r.status_code}")
-    audio.write_bytes(r.content)
+    if b.get("tts"):
+        make_voiceover(b, audio)
+    else:
+        r = requests.get(b["audio_url"], timeout=120)
+        if not r.ok or len(r.content) < 1000:
+            raise IGError(f"voiceover download failed: {r.status_code}")
+        audio.write_bytes(r.content)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                 "-of", "csv=p=0", str(audio)], capture_output=True, text=True,
                                check=True).stdout.strip())
