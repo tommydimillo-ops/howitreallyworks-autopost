@@ -1,8 +1,14 @@
 {
- "at": "2026-12-04T19:14:27.599047+00:00",
- "posted": 0,
+ "at": "2026-12-05T00:44:41.417538+00:00",
+ "posted": 3,
  "failed": 0,
  "log": [
-  "[13:44:27] Logged in as @howitreallyworks.daily (17841456348257356), token from stored"
+  "[19:14:41] Logged in as @howitreallyworks.daily (17841456348257356), token from stored",
+  "[19:19:43] Posting hrw-012-gas-nine-tenths (reel)",
+  "[19:20:17]   posted https://www.instagram.com/reel/DgicL5qsOZl/",
+  "[19:20:19] Posting hrw-013-touchscreen (reel)",
+  "[19:20:53]   posted https://www.instagram.com/reel/DgicQLJhrta/",
+  "[19:20:56] Posting hrw-014-brain-myth (reel)",
+  "[19:21:31]   posted https://www.instagram.com/reel/DgicU3CMwLN/"
  ]
 }
