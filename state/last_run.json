@@ -1,9 +1,9 @@
 {
- "at": "2026-12-17T21:01:17.468890+00:00",
+ "at": "2026-12-18T02:31:31.317589+00:00",
  "posted": 0,
  "failed": 0,
  "log": [
-  "[15:31:16] Logged in as @silent.empire.hq (17841456348257356), token from stored",
-  "[15:31:16] META_APP_ID / META_APP_SECRET secrets not set: token can't renew itself"
+  "[21:01:30] Logged in as @silent.empire.hq (17841456348257356), token from stored",
+  "[21:01:30] META_APP_ID / META_APP_SECRET secrets not set: token can't renew itself"
  ]
 }
